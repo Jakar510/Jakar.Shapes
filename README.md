@@ -200,10 +200,12 @@ Circle again = Circle.FromJson(json);
 
 ```
 Jakar.Shapes/
-  Enumerations/   CircleLineRelation, Quadrant
-  Interfaces/     IShape and friends, RefSelect delegates
-  Geometry/       the concrete models
-  Extensions/     the generic extension blocks
+  2D/
+    Dynamic/        CalculatedLine, LineOfBestFit, PolynomialFit
+    Enumerations/   CircleLineRelation, Quadrant
+    Interfaces/     IShape and friends, RefSelect delegates
+    Geometry/       the concrete models
+    Extensions/     the generic extension blocks
 Jakar.Shapes.Tests/          unit tests
 Jakar.Shapes.Experiments/    scratch console project
 ```
