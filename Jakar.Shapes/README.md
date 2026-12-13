@@ -206,6 +206,7 @@ Jakar.Shapes/
     Interfaces/     IShape and friends, RefSelect delegates
     Geometry/       the concrete models
     Extensions/     the generic extension blocks
+  Geometry/         Degrees, Radians (angles, shared by every dimension)
 Jakar.Shapes.Tests/          unit tests
 Jakar.Shapes.Experiments/    scratch console project
 ```
