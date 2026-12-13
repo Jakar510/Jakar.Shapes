@@ -5,12 +5,12 @@
 		<Nullable>enable</Nullable>
 		<NoWarn>$(NoWarn);1591;IDE0079;CS8424;IDE0046;CS1658;CS1591</NoWarn>
 		<ImplicitUsings>enable</ImplicitUsings>
-		<Version>11.1.0</Version>
+		<Version>11.1.1</Version>
 		<Title>Jakar.Shapes</Title>
 		<PackageId>Jakar.Shapes</PackageId>
 		<Authors>Tyler Stegmaier</Authors>
 		<Company></Company>
-		<PackageReleaseNotes>11.1.0: targets .NET 11 (use 10.2.0 on .NET 10). Splines.IsPositive() now means every point is positive (it returned whether any point was NaN); spline predicates and Center() are single loops over the points. JSON moves to Jakar.Json: shapes are [JsonModel] types implementing IJsonSerializable (replaces IJsonModel / System.Text.Json); computed members are no longer serialized. Requires Jakar.Extensions 10.10.0.</PackageReleaseNotes>
+		<PackageReleaseNotes>11.1.1: updated NuGet dependencies: built on Jakar.Extensions 11.1.1. 11.1.0: targets .NET 11 (use 10.2.0 on .NET 10). Splines.IsPositive() now means every point is positive (it returned whether any point was NaN); spline predicates and Center() are single loops over the points. JSON moves to Jakar.Json: shapes are [JsonModel] types implementing IJsonSerializable (replaces IJsonModel / System.Text.Json); computed members are no longer serialized. Requires Jakar.Extensions 10.10.0.</PackageReleaseNotes>
 		<Description>Extensions to aid in development.</Description>
 		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
 		<PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
