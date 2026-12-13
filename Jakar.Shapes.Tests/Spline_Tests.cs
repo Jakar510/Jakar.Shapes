@@ -98,4 +98,27 @@ public sealed class Spline_Tests : Assert
         Assert.That(Spline.One.Length,  Is.EqualTo(1));
         this.IsTrue(Spline.Zero.IsEmpty);
     }
+
+
+    // ---------------------------------------------------------------------------------------------------------
+    // Splines extension predicates
+    // ---------------------------------------------------------------------------------------------------------
+
+    [Test] public void IsPositive_MeansEveryPointIsPositive()
+    {
+        Spline positive = Spline.Create(P(1, 2), P(3, 4));
+        Spline mixed    = Spline.Create(P(1, 2), P(-3, 4));
+
+        this.IsTrue(positive.IsPositive());
+        this.IsFalse(mixed.IsPositive());
+    }
+
+
+    [Test] public void Center_IsTheMeanPoint()
+    {
+        ReadOnlyPoint center = Spline.Create(P(0, 0), P(2, 4), P(4, 2)).Center();
+
+        Assert.That(center.X, Is.EqualTo(2));
+        Assert.That(center.Y, Is.EqualTo(2));
+    }
 }
