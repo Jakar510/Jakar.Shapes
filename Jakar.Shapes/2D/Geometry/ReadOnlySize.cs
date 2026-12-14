@@ -45,9 +45,9 @@ public readonly partial struct ReadOnlySize( double width, double height ) : ISi
                    ? CompareTo(other)
                    : throw new ArgumentException($"Object must be of type {nameof(ReadOnlySize)}");
     }
-    public          bool   Equals( ReadOnlySize other )                                => Height.Equals(other.Height);
+    public          bool   Equals( ReadOnlySize other )                                => Width.Equals(other.Width) && Height.Equals(other.Height);
     public override bool   Equals( object?      obj )                                  => obj is ReadOnlySize other && Equals(other);
-    public override int    GetHashCode()                                               => Height.GetHashCode();
+    public override int    GetHashCode()                                               => HashCode.Combine(Width, Height);
     public override string ToString()                                                  => ToString(null, null);
     public readonly string ToString( string? format, IFormatProvider? formatProvider ) => this.ToString(format);
 

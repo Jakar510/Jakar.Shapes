@@ -49,7 +49,7 @@ public static class Sizes
         }
 
 
-        public bool  IsPortrait()  => self.Width > self.Height;
+        public bool  IsPortrait()  => self.Height > self.Width;
         public bool  IsLandscape() => self.Width > self.Height;
         public TSize Abs()         => TSize.Create(double.Abs(self.Width), double.Abs(self.Height));
         public bool  IsFinite()    => double.IsFinite(self.Width) && double.IsFinite(self.Height);

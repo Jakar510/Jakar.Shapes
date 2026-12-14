@@ -70,7 +70,7 @@ public static class Lines
 
         [Pure] public TLine         Round()      => TLine.Create(self.Start.Round(), self.End.Round(), self.IsFinite);
         [Pure] public TLine         Floor()      => TLine.Create(self.Start.Floor(), self.End.Floor(), self.IsFinite);
-        public        ReadOnlyPoint Center()     => new(( self.Start.Y + self.End.Y ) / 2, ( self.Start.X + self.End.X ) / 2);
+        public        ReadOnlyPoint Center()     => new(( self.Start.X + self.End.X ) / 2, ( self.Start.Y + self.End.Y ) / 2);
         public        double        Slope()      => ( self.End.Y - self.Start.Y ) / ( self.End.X - self.Start.X );
         public        TLine         Abs()        => TLine.Create(self.Start.Abs(), self.End.Abs(), self.IsFinite);
         public        bool          IsFinite()   => self.Start.IsFinite() && self.End.IsFinite();

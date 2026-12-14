@@ -175,7 +175,7 @@ public static class Rectangles
         }
 
 
-        public ReadOnlyPoint Center()     => new(self.MaxWidth() / 2, self.MaxHeight() / 2);
+        public ReadOnlyPoint Center()     => new(self.X + self.Width / 2, self.Y + self.Height / 2);
         public TRectangle    Abs()        => TRectangle.Create(double.Abs(self.X), double.Abs(self.Y), double.Abs(self.Width), double.Abs(self.Height));
         public bool          IsFinite()   => double.IsFinite(self.X) && double.IsFinite(self.Y) && double.IsFinite(self.Width) && double.IsFinite(self.Height);
         public bool          IsInfinity() => double.IsInfinity(self.X) || double.IsInfinity(self.Y) || double.IsInfinity(self.Width) || double.IsInfinity(self.Height);

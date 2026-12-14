@@ -1,12 +1,12 @@
 # Jakar.Shapes
 
-A dependency-light 2D geometry library for .NET. Every shape is a `struct`, every operation is
+A dependency-light 2D and 3D geometry library for .NET. Every shape is a `struct`, every operation is
 `[Pure]`, and the shared behaviour lives on generic interfaces with `static abstract` members so
 algorithms can be written once against `IShape<TSelf>` and reused for every model.
 
 **Contributions and ideas are welcome.**
 
-- **Target framework:** `net10.0` (C# 14 — uses the new `extension` member blocks)
+- **Target framework:** `net11.0` (C# 14 — uses the new `extension` member blocks)
 - **Dependencies:** [`Jakar.Extensions`](https://www.nuget.org/packages/Jakar.Extensions/), [`ZLinq`](https://www.nuget.org/packages/ZLinq/)
 - **License:** MIT
 
@@ -22,7 +22,7 @@ dotnet add package Jakar.Shapes
 
 | Idea | What it means in practice |
 | --- | --- |
-| Value types only | Every model is a `readonly struct` (except `MutableRectangle` / `MutableSize`). No allocation for the shapes themselves. |
+| Value types only | Every model is a `readonly struct` (except `MutableRectangle` / `MutableSize` and their 3D counterparts `MutableBox` / `MutableSize3D`). No allocation for the shapes themselves. |
 | `static abstract` factories | Each interface declares `Create(...)`, `Invalid`, `Zero`, `One`, and the arithmetic operators, so generic code can construct and combine shapes without a factory delegate. |
 | Extension blocks | Shared geometry (area, perimeter, hit-testing, transforms) is written **once** per interface inside a C# 14 `extension<TShape>( TShape self )` block and applies to every implementer. |
 | JSON built in | Shapes are `[JsonModel]` types serialized by Jakar.Json (`IJsonSerializable<TSelf>`): `ToJson()`, `FromJson(...)`, `TryFromJson(...)`, reflection- and allocation-free. Only the constructor data is written; computed members are ignored. |
@@ -48,6 +48,27 @@ IShape<TSelf>  : IValidator, IFormattable, IJsonSerializable<TSelf>, IEqualCompa
 ```
 
 `IShapeLocation` supplies `Location`, `X`, `Y`; `IShapeSize` supplies `Size`, `Width`, `Height`.
+
+The 3D shapes sit under a parallel root, `IShape3D<TSelf>`, which has the same sentinels and scalar
+operators but takes `(xOffset, yOffset, zOffset)` tuples in place of the 2D pairs:
+
+```
+IShape3D<TSelf>  : IValidator, IFormattable, IJsonSerializable<TSelf>, IEqualComparable<TSelf>
+  ├── IPoint3D<TSelf>            + IShapeLocation3D
+  ├── ISize3D<TSelf>             + IShapeSize3D
+  ├── IThickness3D<TSelf>
+  ├── ILine3D<TSelf>
+  ├── ISpline3D<TSelf>           + IStructuralComparable<TSelf>, IValueEnumerable<…>
+  ├── IBox<TSelf>                + IShapeSize3D, IShapeLocation3D
+  ├── ISphere<TSelf>             + IShapeLocation3D
+  ├── IEllipsoid<TSelf>          + IShapeLocation3D
+  ├── ITetrahedron<TSelf>        + IShapeLocation3D
+  ├── IHexahedron<TSelf>         + IShapeLocation3D
+  ├── IRegularPolyhedron<TSelf>  + IShapeLocation3D
+  └── IRegularPrism<TSelf>       + IShapeLocation3D
+```
+
+`IShapeLocation3D` adds `Z`; `IShapeSize3D` adds `Depth`.
 
 ---
 
@@ -121,12 +142,37 @@ Each is a `readonly struct (ReadOnlyPoint center, double circumradius, Radians r
 | `LineOfBestFit` | Static entry point. `Fit(points, primaryPower = null)` returns a `PolynomialFit`; `Calculate(...)` returns an evaluable `CalculatedLine` directly. Accepts a `ReadOnlySpan<ReadOnlyPoint>` or a `Spline`. With `primaryPower: null` it searches degrees `0, 1, -1, 2, -2, …` so simpler equations win ties, using Householder QR with rank-deficiency and rounding-error guards, and pools scratch buffers for large inputs. |
 | `PolynomialFit` | Result of a fit: `Coefficients`, `Length`, `IsValid`, `ToCalculatedLine()`. |
 
+### 3D models
+
+Each 3D model mirrors a 2D one and follows the same conventions: `[JsonModel]` structs, `Invalid` / `Zero` / `One`
+sentinels, `IsValid` and friends, and generic extension blocks.
+
+| 3D type | 2D counterpart | Notes |
+| --- | --- | --- |
+| `ReadOnlyPoint3D`, `ReadOnlyPoint3DF` | `ReadOnlyPoint`, `ReadOnlyPointF` | `X`, `Y`, `Z`. Implicit from `ReadOnlyPoint` (Z = 0), explicit back; converts to and from `System.Numerics.Vector3`. |
+| `ReadOnlySize3D`, `ReadOnlySize3DF`, `MutableSize3D` | `ReadOnlySize`, `ReadOnlySizeF`, `MutableSize` | `Width`, `Height`, `Depth`. |
+| `ReadOnlyBox`, `ReadOnlyBoxF`, `MutableBox` | `ReadOnlyRectangle`, `ReadOnlyRectangleF`, `MutableRectangle` | Axis-aligned cuboid; (X, Y, Z) is the minimum corner. `FromCorners`, and `Create(points)` for a bounding box. |
+| `ReadOnlyThickness3D` | `ReadOnlyThickness` | Adds `Front` and `Back`, and `DepthThickness`. |
+| `ReadOnlyLine3D` | `ReadOnlyLine` | `Start` / `End` with `IsFinite`. |
+| `Sphere` | `Circle` | `Center` + `Radius`. |
+| `Ellipsoid` | `Ellipse` | Axis-aligned, one radius per axis. |
+| `Tetrahedron` | `Triangle` | Four vertices `A`…`D`. |
+| `Cube`, `Rhombohedron`, `Parallelepiped`, `Frustum` | `Square`, `Rhombus`, `Parallelogram`, `Trapezoid` | Hexahedra: eight vertices `A`…`H`, with ABCD one face and E–H above A–D. Like the quadrilaterals, these are distinguished by name. Use `IsCube`, `IsCuboid`, `IsRhombohedron`, `IsParallelepiped` or `IsFrustum` when the shape has to be checked. `Kite` has no counterpart. |
+| `RegularTetrahedron`, `RegularHexahedron`, `Octahedron`, `Dodecahedron`, `Icosahedron` | regular polygons | The five Platonic solids: `(center, circumradius, Rotation3D rotation)`, with `FACES` / `VERTICES` / `EDGES` fixed per type. `RegularHexahedron` is the cube given by centre and circumradius; `Cube` is the one given by its corners. |
+| `PentagonalPrism` … `DecagonalPrism` | `Pentagon` … `Decagon` | The 2D polygon extruded along Z: `(center, circumradius, height, Radians rotation)`. `Base` returns the 2D polygon. |
+| `Spline3D`, `Polygon3D` | `Spline`, `Polygon` | Open and closed paths through 3D points. |
+| `Rotation3D` | `Radians` | Yaw (about Z), pitch (about Y) and roll (about X). `Apply` / `ApplyInverse` rotate a point; `AboutZ(angle)` matches the 2D convention. |
+
+There are no 3D counterparts of `CalculatedLine`, `LineOfBestFit` or `PolynomialFit` yet.
+
 ### Enumerations
 
 | Type | Values |
 | --- | --- |
 | `CircleLineRelation` | `Tangent`, `Secant`, `Disjoint` |
+| `SphereLineRelation` | `Tangent`, `Secant`, `Disjoint` |
 | `Quadrant` (`[Flags]`) | `None`, `Bottom`, `Top`, `Left`, `Right`, `TopLeft`, `TopRight`, `BottomLeft`, `BottomRight` |
+| `Octant` (`[Flags]`) | `Quadrant`'s flags plus `Front` and `Back`, and the eight combinations (`TopLeftFront` … `BottomRightBack`) |
 
 ---
 
@@ -148,6 +194,17 @@ of the interface — including your own types.
 | `RegularPolygons` | `IRegularPolygon<T>` | `Vertices`, `Edges`, `VertexCount`, `DiagonalCount`, `SideLength(s)`, `Apothem`, `DiagonalLengths`, `InteriorAngle`, `ExteriorAngle`, `CentralAngle`, `Angles`, `Area`, `Perimeter`, `InscribedCircle`, `CircumscribedCircle`, `ToPolygon`, transforms. |
 | `Splines` | `ISpline<T>` | `Center`, plus the shared validity helpers. |
 | `Shapes` | arrays | `Create` helpers for shape arrays. |
+| `Points3D` | `IPoint3D<T>` | `DistanceTo`, `Dot`, `Cross`, `Magnitude`, `Normalize`, `Lerp`, `AngleBetween`, `GetOctant`, arithmetic helpers. |
+| `Sizes3D` | `ISize3D<T>` | `Volume`, `SurfaceArea`, `DiagonalLength`, `IsAtLeast`, arithmetic helpers. |
+| `Boxes` | `IBox<T>` | `Min`, `Max`, `Center`, `Corners`, `Volume`, `SurfaceArea`, `Contains`, `Encloses`, `IntersectsWith`, `Union`, `Intersection`, `Pad`, `ToParallelepiped`, `Scale`, `Grow`, `Translate`, `MoveTo`. |
+| `Lines3D` | `ILine3D<T>` | `Center`, `Direction`, `PointAt`, `ClosestPoint`, `DistanceTo`, `Reverse`, `WithStart`, `WithEnd`. |
+| `Spheres` | `ISphere<T>` | `Volume`, `SurfaceArea`, `BoundingBox`, `PointAt`, `Contains`, `Intersects`, `Encloses`, `GetLineRelation`, `IsTangent`/`IsSecant`/`IsDisjoint`, transforms. |
+| `Ellipsoids` | `IEllipsoid<T>` | `Volume`, `SurfaceArea` (Knud Thomsen's approximation, within about 1.06%), `IsSphere`, `PointAt`, `Contains`, transforms. |
+| `Tetrahedrons` | `ITetrahedron<T>` | Edges, `EdgeLengths`, `FaceAreas`, `Volume`, `SurfaceArea`, `Centroid`, `Contains`, `CircumscribedSphere`, `InscribedSphere`, `IsRegular`, `Rotate(Rotation3D)`. |
+| `Hexahedrons` | `IHexahedron<T>` | `Vertices`, `Edges`, `Volume`, `SurfaceArea`, `Centroid`, `BoundingBox`, the classification predicates, `Contains` (for convex solids), `Rotate(Rotation3D)`. |
+| `RegularPolyhedra` | `IRegularPolyhedron<T>` | `Vertices`, `Edges`, `EdgeLength`, `Inradius`, `Midradius`, `FaceArea`, `SurfaceArea`, `Volume`, the inscribed, mid- and circumscribed spheres, `Contains`, `WithRotation`, transforms. |
+| `RegularPrisms` | `IRegularPrism<T>` | `EndVertices`, `Vertices`, `Edges`, `SideLength`, `Apothem`, `EndArea`, `LateralArea`, `SurfaceArea`, `Volume`, `Contains`, `Rotate`, transforms. |
+| `Splines3D` | `ISpline3D<T>` | `Center`, `PathLength`, `BoundingBox`. |
 
 Every extension block also carries the common validity set: `IsValid`, `IsNaN`, `IsFinite`,
 `IsInfinity`, `IsInteger`, `IsNegative`, `IsPositive`, `IsZero`, plus `Abs`, `Round`, `Floor`,
@@ -192,6 +249,14 @@ ReadOnlyPoint  at5    = line.Get(5);
 // JSON round-trip.
 string json  = circle.ToJson();
 Circle again = Circle.FromJson(json);
+
+// 3D works the same way.
+ReadOnlyBox     box    = new(0, 0, 0, 2, 3, 4);
+double          volume = box.Volume();                 // 24
+Sphere          ball   = new(new ReadOnlyPoint3D(1, 1, 1), 2);
+bool            inside = ball.Contains(box.Center());
+Icosahedron     ico    = Icosahedron.FromEdgeLength(ReadOnlyPoint3D.Zero, 2, new Rotation3D(0.1, 0.2, 0.3));
+HexagonalPrism  prism  = new(hex, height: 5);            // the 2D hexagon extruded along Z
 ```
 
 ---
@@ -202,10 +267,14 @@ Circle again = Circle.FromJson(json);
 Jakar.Shapes/
   2D/
     Dynamic/        CalculatedLine, LineOfBestFit, PolynomialFit
-    Enumerations/   CircleLineRelation, Quadrant
     Interfaces/     IShape and friends, RefSelect delegates
-    Geometry/       the concrete models
-    Extensions/     the generic extension blocks
+    Geometry/       the concrete 2D models
+    Extensions/     the generic 2D extension blocks
+  3D/
+    Interfaces/     IShape3D and friends
+    Geometry/       the concrete 3D models, Rotation3D
+    Extensions/     the generic 3D extension blocks
+  Enumerations/     CircleLineRelation, Quadrant, SphereLineRelation, Octant
   Geometry/         Degrees, Radians (angles, shared by every dimension)
 Jakar.Shapes.Tests/          unit tests
 Jakar.Shapes.Experiments/    scratch console project
