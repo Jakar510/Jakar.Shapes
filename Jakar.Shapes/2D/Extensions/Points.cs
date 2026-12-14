@@ -37,7 +37,7 @@ public static class Points
         public bool   IsZero()     => self is { X: 0, Y  : 0 };
 
 
-        public double DistanceTo<TOther>( TOther other )
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] public double DistanceTo<TOther>( TOther other )
             where TOther : struct, IPoint<TOther>
         {
             double x      = self.X - other.X;
@@ -47,8 +47,8 @@ public static class Points
             double result = Math.Sqrt(x2 + y2);
             return result;
         }
-        public double Dot( TPoint other ) => self.X * other.X + self.Y * other.Y;
-        public double Magnitude()         => Math.Sqrt(self.X * self.X + self.Y * self.Y);
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] public double Dot( TPoint other ) => self.X * other.X + self.Y * other.Y;
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] public double Magnitude()         => Math.Sqrt(self.X * self.X + self.Y * self.Y);
         public double AngleBetween( TPoint p1, TPoint p2 )
         {
             TPoint v1 = self.Subtract(p1);

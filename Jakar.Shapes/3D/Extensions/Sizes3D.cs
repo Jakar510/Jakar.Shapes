@@ -25,7 +25,7 @@ public static class Sizes3D
         public double Volume()       => self.Width * self.Height * self.Depth;
         public double SurfaceArea()  => 2 * ( self.Width * self.Height + self.Height * self.Depth + self.Width * self.Depth );
         public double DiagonalLength() => Math.Sqrt(self.Width * self.Width + self.Height * self.Height + self.Depth * self.Depth);
-        public bool   IsAtLeast<TOther>( in TOther other )
+        public bool   IsAtLeast<TOther>( TOther other )
             where TOther : struct, ISize3D<TOther> => other.Width <= self.Width && other.Height <= self.Height && other.Depth <= self.Depth;
 
 

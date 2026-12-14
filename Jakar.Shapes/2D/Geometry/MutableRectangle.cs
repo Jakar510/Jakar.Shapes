@@ -76,18 +76,18 @@ public partial struct MutableRectangle( double x, double y, double width, double
 
         return Create(x, y, width, height);
     }
-    [Pure] public static MutableRectangle Create<TRectangle>( in TRectangle rect )
+    [Pure] public static MutableRectangle Create<TRectangle>( TRectangle rect )
         where TRectangle : struct, IRectangle<TRectangle> => new(rect.X, rect.Y, rect.Width, rect.Height);
     [Pure] public static MutableRectangle Create( float  x, float  y, float  width, float  height ) => new(x, y, width, height);
     [Pure] public static MutableRectangle Create( double x, double y, double width, double height ) => new(x, y, width, height);
-    [Pure] public static MutableRectangle Create<TPoint>( in TPoint topLeft, in TPoint bottomRight )
+    [Pure] public static MutableRectangle Create<TPoint>( TPoint topLeft, TPoint bottomRight )
         where TPoint : struct, IPoint<TPoint> => new(topLeft.X, topLeft.Y, bottomRight.X - topLeft.X, bottomRight.Y - topLeft.Y);
-    [Pure] public static MutableRectangle Create<TPoint, TSize>( in TPoint point, in TSize size )
+    [Pure] public static MutableRectangle Create<TPoint, TSize>( TPoint point, TSize size )
         where TPoint : struct, IPoint<TPoint>
         where TSize : struct, ISize<TSize> => new(point.X, point.Y, size.Width, size.Height);
-    [Pure] public static MutableRectangle Create<TSize>( double x, double y, in TSize size )
+    [Pure] public static MutableRectangle Create<TSize>( double x, double y, TSize size )
         where TSize : struct, ISize<TSize> => new(x, y, size.Width, size.Height);
-    [Pure] public static MutableRectangle Create<TRectangle>( in TRectangle rectangle, in ReadOnlyThickness padding )
+    [Pure] public static MutableRectangle Create<TRectangle>( TRectangle rectangle, in ReadOnlyThickness padding )
         where TRectangle : struct, IRectangle<TRectangle>
     {
         double x      = rectangle.X      + padding.Left;
@@ -219,77 +219,77 @@ public partial struct MutableRectangle( double x, double y, double width, double
     public static MutableRectangle operator -( MutableRectangle self, MutableRectangle                 other ) => self.Subtract(other);
     public static MutableRectangle operator /( MutableRectangle self, MutableRectangle                 other ) => self.Divide(other);
     public static MutableRectangle operator *( MutableRectangle self, MutableRectangle                 other ) => self.Multiply(other);
-    public static MutableRectangle operator +( MutableRectangle self, ReadOnlyRectangle                other ) => self.Add(other);
-    public static MutableRectangle operator -( MutableRectangle self, ReadOnlyRectangle                other ) => self.Subtract(other);
-    public static MutableRectangle operator /( MutableRectangle self, ReadOnlyRectangle                other ) => self.Divide(other);
-    public static MutableRectangle operator *( MutableRectangle self, ReadOnlyRectangle                other ) => self.Multiply(other);
-    public static MutableRectangle operator +( MutableRectangle self, ReadOnlyRectangleF               other ) => self.Add(other);
-    public static MutableRectangle operator -( MutableRectangle self, ReadOnlyRectangleF               other ) => self.Subtract(other);
-    public static MutableRectangle operator /( MutableRectangle self, ReadOnlyRectangleF               other ) => self.Divide(other);
-    public static MutableRectangle operator *( MutableRectangle self, ReadOnlyRectangleF               other ) => self.Multiply(other);
-    public static MutableRectangle operator +( MutableRectangle self, (int xOffset, int yOffset)       other ) => self.Add(other);
-    public static MutableRectangle operator -( MutableRectangle self, (int xOffset, int yOffset)       other ) => self.Subtract(other);
-    public static MutableRectangle operator /( MutableRectangle self, (int xOffset, int yOffset)       other ) => self.Divide(other);
-    public static MutableRectangle operator *( MutableRectangle self, (int xOffset, int yOffset)       other ) => self.Multiply(other);
-    public static MutableRectangle operator +( MutableRectangle self, (float xOffset, float yOffset)   other ) => self.Add(other);
-    public static MutableRectangle operator -( MutableRectangle self, (float xOffset, float yOffset)   other ) => self.Subtract(other);
-    public static MutableRectangle operator *( MutableRectangle self, (float xOffset, float yOffset)   other ) => self.Multiply(other);
-    public static MutableRectangle operator /( MutableRectangle self, (float xOffset, float yOffset)   other ) => self.Divide(other);
-    public static MutableRectangle operator +( MutableRectangle self, (double xOffset, double yOffset) other ) => self.Add(other);
-    public static MutableRectangle operator -( MutableRectangle self, (double xOffset, double yOffset) other ) => self.Subtract(other);
-    public static MutableRectangle operator *( MutableRectangle self, (double xOffset, double yOffset) other ) => self.Multiply(other);
-    public static MutableRectangle operator /( MutableRectangle self, (double xOffset, double yOffset) other ) => self.Divide(other);
-    public static MutableRectangle operator +( MutableRectangle self, double                           other ) => self.Add(other);
-    public static MutableRectangle operator -( MutableRectangle self, double                           other ) => self.Subtract(other);
-    public static MutableRectangle operator /( MutableRectangle self, double                           other ) => self.Divide(other);
-    public static MutableRectangle operator *( MutableRectangle self, double                           other ) => self.Multiply(other);
-    public static MutableRectangle operator +( MutableRectangle self, float                            other ) => self.Add(other);
-    public static MutableRectangle operator -( MutableRectangle self, float                            other ) => self.Subtract(other);
-    public static MutableRectangle operator /( MutableRectangle self, float                            other ) => self.Divide(other);
-    public static MutableRectangle operator *( MutableRectangle self, float                            other ) => self.Multiply(other);
-    public static MutableRectangle operator +( MutableRectangle self, int                              other ) => self.Add(other);
-    public static MutableRectangle operator -( MutableRectangle self, int                              other ) => self.Subtract(other);
-    public static MutableRectangle operator *( MutableRectangle self, int                              other ) => self.Multiply(other);
-    public static MutableRectangle operator /( MutableRectangle self, int                              other ) => self.Divide(other);
+    public static MutableRectangle operator +( in MutableRectangle self, ReadOnlyRectangle other) => self.Add(other);
+    public static MutableRectangle operator -( in MutableRectangle self, ReadOnlyRectangle other) => self.Subtract(other);
+    public static MutableRectangle operator /( in MutableRectangle self, ReadOnlyRectangle other) => self.Divide(other);
+    public static MutableRectangle operator *( in MutableRectangle self, ReadOnlyRectangle other) => self.Multiply(other);
+    public static MutableRectangle operator +( in MutableRectangle self, ReadOnlyRectangleF other) => self.Add(other);
+    public static MutableRectangle operator -( in MutableRectangle self, ReadOnlyRectangleF other) => self.Subtract(other);
+    public static MutableRectangle operator /( in MutableRectangle self, ReadOnlyRectangleF other) => self.Divide(other);
+    public static MutableRectangle operator *( in MutableRectangle self, ReadOnlyRectangleF other) => self.Multiply(other);
+    public static MutableRectangle operator +( in MutableRectangle self, (int xOffset, int yOffset)       other ) => self.Add(other);
+    public static MutableRectangle operator -( in MutableRectangle self, (int xOffset, int yOffset)       other ) => self.Subtract(other);
+    public static MutableRectangle operator /( in MutableRectangle self, (int xOffset, int yOffset)       other ) => self.Divide(other);
+    public static MutableRectangle operator *( in MutableRectangle self, (int xOffset, int yOffset)       other ) => self.Multiply(other);
+    public static MutableRectangle operator +( in MutableRectangle self, (float xOffset, float yOffset)   other ) => self.Add(other);
+    public static MutableRectangle operator -( in MutableRectangle self, (float xOffset, float yOffset)   other ) => self.Subtract(other);
+    public static MutableRectangle operator *( in MutableRectangle self, (float xOffset, float yOffset)   other ) => self.Multiply(other);
+    public static MutableRectangle operator /( in MutableRectangle self, (float xOffset, float yOffset)   other ) => self.Divide(other);
+    public static MutableRectangle operator +( in MutableRectangle self, (double xOffset, double yOffset) other ) => self.Add(other);
+    public static MutableRectangle operator -( in MutableRectangle self, (double xOffset, double yOffset) other ) => self.Subtract(other);
+    public static MutableRectangle operator *( in MutableRectangle self, (double xOffset, double yOffset) other ) => self.Multiply(other);
+    public static MutableRectangle operator /( in MutableRectangle self, (double xOffset, double yOffset) other ) => self.Divide(other);
+    public static MutableRectangle operator +( in MutableRectangle self, double other) => self.Add(other);
+    public static MutableRectangle operator -( in MutableRectangle self, double other) => self.Subtract(other);
+    public static MutableRectangle operator /( in MutableRectangle self, double other) => self.Divide(other);
+    public static MutableRectangle operator *( in MutableRectangle self, double other) => self.Multiply(other);
+    public static MutableRectangle operator +( in MutableRectangle self, float other) => self.Add(other);
+    public static MutableRectangle operator -( in MutableRectangle self, float other) => self.Subtract(other);
+    public static MutableRectangle operator /( in MutableRectangle self, float other) => self.Divide(other);
+    public static MutableRectangle operator *( in MutableRectangle self, float other) => self.Multiply(other);
+    public static MutableRectangle operator +( in MutableRectangle self, int other) => self.Add(other);
+    public static MutableRectangle operator -( in MutableRectangle self, int other) => self.Subtract(other);
+    public static MutableRectangle operator *( in MutableRectangle self, int other) => self.Multiply(other);
+    public static MutableRectangle operator /( in MutableRectangle self, int other) => self.Divide(other);
 
-    [Pure] public static MutableRectangle operator +( MutableRectangle self, ReadOnlyThickness margin ) => new(self.X - margin.Left, self.Y - margin.Top, self.Width + margin.Right, self.Height + margin.Bottom);
-    [Pure] public static MutableRectangle operator -( MutableRectangle self, ReadOnlyThickness margin ) => new(self.X + margin.Left, self.Y + margin.Top, self.Width - margin.Right, self.Height - margin.Bottom);
+    [Pure] public static MutableRectangle operator +( in MutableRectangle self, ReadOnlyThickness margin) => new(self.X - margin.Left, self.Y - margin.Top, self.Width + margin.Right, self.Height + margin.Bottom);
+    [Pure] public static MutableRectangle operator -( in MutableRectangle self, ReadOnlyThickness margin) => new(self.X + margin.Left, self.Y + margin.Top, self.Width - margin.Right, self.Height - margin.Bottom);
 
-    public static MutableRectangle operator +( MutableRectangle self, ReadOnlySize   other ) => new(self.X, self.Y, self.Width + other.Width, self.Height + other.Height);
-    public static MutableRectangle operator -( MutableRectangle self, ReadOnlySize   other ) => new(self.X, self.Y, self.Width - other.Width, self.Height - other.Height);
-    public static MutableRectangle operator *( MutableRectangle self, ReadOnlySize   other ) => new(self.X, self.Y, self.Width * other.Width, self.Height * other.Height);
-    public static MutableRectangle operator /( MutableRectangle self, ReadOnlySize   other ) => new(self.X, self.Y, self.Width / other.Width, self.Height / other.Height);
-    public static MutableRectangle operator +( MutableRectangle self, ReadOnlySizeF  other ) => new(self.X, self.Y, self.Width + other.Width, self.Height + other.Height);
-    public static MutableRectangle operator -( MutableRectangle self, ReadOnlySizeF  other ) => new(self.X, self.Y, self.Width - other.Width, self.Height - other.Height);
-    public static MutableRectangle operator *( MutableRectangle self, ReadOnlySizeF  other ) => new(self.X, self.Y, self.Width * other.Width, self.Height * other.Height);
-    public static MutableRectangle operator /( MutableRectangle self, ReadOnlySizeF  other ) => new(self.X, self.Y, self.Width / other.Width, self.Height / other.Height);
-    public static MutableRectangle operator +( MutableRectangle self, MutableSize    other ) => new(self.X, self.Y, self.Width + other.Width, self.Height + other.Height);
-    public static MutableRectangle operator -( MutableRectangle self, MutableSize    other ) => new(self.X, self.Y, self.Width - other.Width, self.Height - other.Height);
-    public static MutableRectangle operator *( MutableRectangle self, MutableSize    other ) => new(self.X, self.Y, self.Width * other.Width, self.Height * other.Height);
-    public static MutableRectangle operator /( MutableRectangle self, MutableSize    other ) => new(self.X, self.Y, self.Width / other.Width, self.Height / other.Height);
-    public static MutableRectangle operator +( MutableRectangle self, ReadOnlyPoint  other ) => new(self.X + other.X, self.Y + other.Y, self.Width, self.Height);
-    public static MutableRectangle operator -( MutableRectangle self, ReadOnlyPoint  other ) => new(self.X - other.X, self.Y - other.Y, self.Width, self.Height);
-    public static MutableRectangle operator *( MutableRectangle self, ReadOnlyPoint  other ) => new(self.X * other.X, self.Y * other.Y, self.Width, self.Height);
-    public static MutableRectangle operator /( MutableRectangle self, ReadOnlyPoint  other ) => new(self.X / other.X, self.Y / other.Y, self.Width, self.Height);
-    public static MutableRectangle operator +( MutableRectangle self, ReadOnlyPointF other ) => new(self.X + other.X, self.Y + other.Y, self.Width, self.Height);
-    public static MutableRectangle operator -( MutableRectangle self, ReadOnlyPointF other ) => new(self.X - other.X, self.Y - other.Y, self.Width, self.Height);
-    public static MutableRectangle operator *( MutableRectangle self, ReadOnlyPointF other ) => new(self.X * other.X, self.Y * other.Y, self.Width, self.Height);
-    public static MutableRectangle operator /( MutableRectangle self, ReadOnlyPointF other ) => new(self.X / other.X, self.Y / other.Y, self.Width, self.Height);
-    public static MutableRectangle operator +( MutableRectangle self, PointF         other ) => new(self.X + other.X, self.Y + other.Y, self.Width, self.Height);
-    public static MutableRectangle operator -( MutableRectangle self, PointF         other ) => new(self.X - other.X, self.Y - other.Y, self.Width, self.Height);
-    public static MutableRectangle operator *( MutableRectangle self, PointF         other ) => new(self.X * other.X, self.Y * other.Y, self.Width, self.Height);
-    public static MutableRectangle operator /( MutableRectangle self, PointF         other ) => new(self.X / other.X, self.Y / other.Y, self.Width, self.Height);
-    public static MutableRectangle operator +( MutableRectangle self, Point          other ) => new(self.X + other.X, self.Y + other.Y, self.Width, self.Height);
-    public static MutableRectangle operator -( MutableRectangle self, Point          other ) => new(self.X - other.X, self.Y - other.Y, self.Width, self.Height);
-    public static MutableRectangle operator *( MutableRectangle self, Point          other ) => new(self.X * other.X, self.Y * other.Y, self.Width, self.Height);
-    public static MutableRectangle operator /( MutableRectangle self, Point          other ) => new(self.X / other.X, self.Y / other.Y, self.Width, self.Height);
-    public static MutableRectangle operator &( MutableRectangle self, ReadOnlyPointF other ) => new(other.X, other.Y, self.Width, self.Height);
-    public static MutableRectangle operator &( MutableRectangle self, ReadOnlyPoint  other ) => new(other.X, other.Y, self.Width, self.Height);
-    public static MutableRectangle operator &( MutableRectangle self, PointF         other ) => new(other.X, other.Y, self.Width, self.Height);
-    public static MutableRectangle operator &( MutableRectangle self, Point          other ) => new(other.X, other.Y, self.Width, self.Height);
-    public static MutableRectangle operator &( MutableRectangle self, ReadOnlySize   other ) => new(self.X, self.Y, other.Width, other.Height);
-    public static MutableRectangle operator &( MutableRectangle self, ReadOnlySizeF  other ) => new(self.X, self.Y, other.Width, other.Height);
-    public static MutableRectangle operator &( MutableRectangle self, Size           other ) => new(self.X, self.Y, other.Width, other.Height);
-    public static MutableRectangle operator &( MutableRectangle self, SizeF          other ) => new(self.X, self.Y, other.Width, other.Height);
-    public static MutableRectangle operator &( MutableRectangle self, MutableSize    other ) => new(self.X, self.Y, other.Width, other.Height);
+    public static MutableRectangle operator +( in MutableRectangle self, ReadOnlySize other) => new(self.X, self.Y, self.Width + other.Width, self.Height + other.Height);
+    public static MutableRectangle operator -( in MutableRectangle self, ReadOnlySize other) => new(self.X, self.Y, self.Width - other.Width, self.Height - other.Height);
+    public static MutableRectangle operator *( in MutableRectangle self, ReadOnlySize other) => new(self.X, self.Y, self.Width * other.Width, self.Height * other.Height);
+    public static MutableRectangle operator /( in MutableRectangle self, ReadOnlySize other) => new(self.X, self.Y, self.Width / other.Width, self.Height / other.Height);
+    public static MutableRectangle operator +( in MutableRectangle self, ReadOnlySizeF other) => new(self.X, self.Y, self.Width + other.Width, self.Height + other.Height);
+    public static MutableRectangle operator -( in MutableRectangle self, ReadOnlySizeF other) => new(self.X, self.Y, self.Width - other.Width, self.Height - other.Height);
+    public static MutableRectangle operator *( in MutableRectangle self, ReadOnlySizeF other) => new(self.X, self.Y, self.Width * other.Width, self.Height * other.Height);
+    public static MutableRectangle operator /( in MutableRectangle self, ReadOnlySizeF other) => new(self.X, self.Y, self.Width / other.Width, self.Height / other.Height);
+    public static MutableRectangle operator +( in MutableRectangle self, MutableSize other) => new(self.X, self.Y, self.Width + other.Width, self.Height + other.Height);
+    public static MutableRectangle operator -( in MutableRectangle self, MutableSize other) => new(self.X, self.Y, self.Width - other.Width, self.Height - other.Height);
+    public static MutableRectangle operator *( in MutableRectangle self, MutableSize other) => new(self.X, self.Y, self.Width * other.Width, self.Height * other.Height);
+    public static MutableRectangle operator /( in MutableRectangle self, MutableSize other) => new(self.X, self.Y, self.Width / other.Width, self.Height / other.Height);
+    public static MutableRectangle operator +( in MutableRectangle self, ReadOnlyPoint other) => new(self.X + other.X, self.Y + other.Y, self.Width, self.Height);
+    public static MutableRectangle operator -( in MutableRectangle self, ReadOnlyPoint other) => new(self.X - other.X, self.Y - other.Y, self.Width, self.Height);
+    public static MutableRectangle operator *( in MutableRectangle self, ReadOnlyPoint other) => new(self.X * other.X, self.Y * other.Y, self.Width, self.Height);
+    public static MutableRectangle operator /( in MutableRectangle self, ReadOnlyPoint other) => new(self.X / other.X, self.Y / other.Y, self.Width, self.Height);
+    public static MutableRectangle operator +( in MutableRectangle self, ReadOnlyPointF other) => new(self.X + other.X, self.Y + other.Y, self.Width, self.Height);
+    public static MutableRectangle operator -( in MutableRectangle self, ReadOnlyPointF other) => new(self.X - other.X, self.Y - other.Y, self.Width, self.Height);
+    public static MutableRectangle operator *( in MutableRectangle self, ReadOnlyPointF other) => new(self.X * other.X, self.Y * other.Y, self.Width, self.Height);
+    public static MutableRectangle operator /( in MutableRectangle self, ReadOnlyPointF other) => new(self.X / other.X, self.Y / other.Y, self.Width, self.Height);
+    public static MutableRectangle operator +( in MutableRectangle self, PointF other) => new(self.X + other.X, self.Y + other.Y, self.Width, self.Height);
+    public static MutableRectangle operator -( in MutableRectangle self, PointF other) => new(self.X - other.X, self.Y - other.Y, self.Width, self.Height);
+    public static MutableRectangle operator *( in MutableRectangle self, PointF other) => new(self.X * other.X, self.Y * other.Y, self.Width, self.Height);
+    public static MutableRectangle operator /( in MutableRectangle self, PointF other) => new(self.X / other.X, self.Y / other.Y, self.Width, self.Height);
+    public static MutableRectangle operator +( in MutableRectangle self, Point other) => new(self.X + other.X, self.Y + other.Y, self.Width, self.Height);
+    public static MutableRectangle operator -( in MutableRectangle self, Point other) => new(self.X - other.X, self.Y - other.Y, self.Width, self.Height);
+    public static MutableRectangle operator *( in MutableRectangle self, Point other) => new(self.X * other.X, self.Y * other.Y, self.Width, self.Height);
+    public static MutableRectangle operator /( in MutableRectangle self, Point other) => new(self.X / other.X, self.Y / other.Y, self.Width, self.Height);
+    public static MutableRectangle operator &( in MutableRectangle self, ReadOnlyPointF other) => new(other.X, other.Y, self.Width, self.Height);
+    public static MutableRectangle operator &( in MutableRectangle self, ReadOnlyPoint other) => new(other.X, other.Y, self.Width, self.Height);
+    public static MutableRectangle operator &( in MutableRectangle self, PointF other) => new(other.X, other.Y, self.Width, self.Height);
+    public static MutableRectangle operator &( in MutableRectangle self, Point other) => new(other.X, other.Y, self.Width, self.Height);
+    public static MutableRectangle operator &( in MutableRectangle self, ReadOnlySize other) => new(self.X, self.Y, other.Width, other.Height);
+    public static MutableRectangle operator &( in MutableRectangle self, ReadOnlySizeF other) => new(self.X, self.Y, other.Width, other.Height);
+    public static MutableRectangle operator &( in MutableRectangle self, Size other) => new(self.X, self.Y, other.Width, other.Height);
+    public static MutableRectangle operator &( in MutableRectangle self, SizeF other) => new(self.X, self.Y, other.Width, other.Height);
+    public static MutableRectangle operator &( in MutableRectangle self, MutableSize other) => new(self.X, self.Y, other.Width, other.Height);
 }

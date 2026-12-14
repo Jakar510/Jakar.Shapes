@@ -27,6 +27,6 @@ public interface IRegularPolyhedron<TSelf> : IShape3D<TSelf>, IShapeLocation3D
     public abstract static ReadOnlySpan<ReadOnlyPoint3D> UnitVertices { get; }
 
 
-    [Pure] public abstract static TSelf Create( in ReadOnlyPoint3D center, double circumradius, Rotation3D rotation );
+    [Pure] public abstract static TSelf Create( in ReadOnlyPoint3D center, double circumradius, in Rotation3D rotation );
     [Pure] public abstract static TSelf Create( in ReadOnlyPoint3D center, double circumradius );
 }

@@ -41,7 +41,7 @@ public readonly partial struct PentagonalPrism( ReadOnlyPoint3D center, double c
     [JsonMember(Ignore = true)] public Pentagon Base => new(new ReadOnlyPoint(Center.X, Center.Y), Circumradius, Rotation);
 
 
-    public PentagonalPrism( ReadOnlyPoint3D center, double circumradius, double height ) : this(center, circumradius, height, Radians.Zero) { }
+    public PentagonalPrism( in ReadOnlyPoint3D center, double circumradius, double height ) : this(center, circumradius, height, Radians.Zero) { }
 
 
     /// <summary> Extrudes <paramref name="polygon"/> by <paramref name="height"/>, centred on Z = <paramref name="z"/>. </summary>
@@ -92,28 +92,28 @@ public readonly partial struct PentagonalPrism( ReadOnlyPoint3D center, double c
     public static bool operator <( PentagonalPrism  left, PentagonalPrism  right ) => Comparer<PentagonalPrism>.Default.Compare(left, right) < 0;
     public static bool operator <=( PentagonalPrism  left, PentagonalPrism  right ) => Comparer<PentagonalPrism>.Default.Compare(left, right) <= 0;
 
-    public static PentagonalPrism operator +( PentagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static PentagonalPrism operator -( PentagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static PentagonalPrism operator *( PentagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
-    public static PentagonalPrism operator /( PentagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
-    public static PentagonalPrism operator +( PentagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static PentagonalPrism operator -( PentagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static PentagonalPrism operator *( PentagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
-    public static PentagonalPrism operator /( PentagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
-    public static PentagonalPrism operator +( PentagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static PentagonalPrism operator -( PentagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static PentagonalPrism operator *( PentagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
-    public static PentagonalPrism operator /( PentagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
-    public static PentagonalPrism operator +( PentagonalPrism self, int                                              value ) => self.Grow(value);
-    public static PentagonalPrism operator -( PentagonalPrism self, int                                              value ) => self.Grow(-value);
-    public static PentagonalPrism operator *( PentagonalPrism self, int                                              value ) => self.Scale(value);
-    public static PentagonalPrism operator /( PentagonalPrism self, int                                              value ) => self.Scale(1.0 / value);
-    public static PentagonalPrism operator +( PentagonalPrism self, float                                            value ) => self.Grow(value);
-    public static PentagonalPrism operator -( PentagonalPrism self, float                                            value ) => self.Grow(-value);
-    public static PentagonalPrism operator *( PentagonalPrism self, float                                            value ) => self.Scale(value);
-    public static PentagonalPrism operator /( PentagonalPrism self, float                                            value ) => self.Scale(1.0 / value);
-    public static PentagonalPrism operator +( PentagonalPrism self, double                                           value ) => self.Grow(value);
-    public static PentagonalPrism operator -( PentagonalPrism self, double                                           value ) => self.Grow(-value);
-    public static PentagonalPrism operator *( PentagonalPrism self, double                                           value ) => self.Scale(value);
-    public static PentagonalPrism operator /( PentagonalPrism self, double                                           value ) => self.Scale(1.0 / value);
+    public static PentagonalPrism operator +( in PentagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static PentagonalPrism operator -( in PentagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static PentagonalPrism operator *( in PentagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
+    public static PentagonalPrism operator /( in PentagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
+    public static PentagonalPrism operator +( in PentagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static PentagonalPrism operator -( in PentagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static PentagonalPrism operator *( in PentagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
+    public static PentagonalPrism operator /( in PentagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
+    public static PentagonalPrism operator +( in PentagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static PentagonalPrism operator -( in PentagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static PentagonalPrism operator *( in PentagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
+    public static PentagonalPrism operator /( in PentagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
+    public static PentagonalPrism operator +( in PentagonalPrism self, int value) => self.Grow(value);
+    public static PentagonalPrism operator -( in PentagonalPrism self, int value) => self.Grow(-value);
+    public static PentagonalPrism operator *( in PentagonalPrism self, int value) => self.Scale(value);
+    public static PentagonalPrism operator /( in PentagonalPrism self, int value) => self.Scale(1.0 / value);
+    public static PentagonalPrism operator +( in PentagonalPrism self, float value) => self.Grow(value);
+    public static PentagonalPrism operator -( in PentagonalPrism self, float value) => self.Grow(-value);
+    public static PentagonalPrism operator *( in PentagonalPrism self, float value) => self.Scale(value);
+    public static PentagonalPrism operator /( in PentagonalPrism self, float value) => self.Scale(1.0 / value);
+    public static PentagonalPrism operator +( in PentagonalPrism self, double value) => self.Grow(value);
+    public static PentagonalPrism operator -( in PentagonalPrism self, double value) => self.Grow(-value);
+    public static PentagonalPrism operator *( in PentagonalPrism self, double value) => self.Scale(value);
+    public static PentagonalPrism operator /( in PentagonalPrism self, double value) => self.Scale(1.0 / value);
 }

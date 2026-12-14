@@ -40,18 +40,18 @@ public readonly partial struct Dodecahedron( ReadOnlyPoint3D center, double circ
     Rotation3D IRegularPolyhedron<Dodecahedron>.Rotation     => Rotation;
 
 
-    public Dodecahedron( ReadOnlyPoint3D center, double circumradius ) : this(center, circumradius, Rotation3D.Zero) { }
+    public Dodecahedron( in ReadOnlyPoint3D center, double circumradius ) : this(center, circumradius, Rotation3D.Zero) { }
 
 
     public static implicit operator Dodecahedron( double circumradius ) => new(ReadOnlyPoint3D.Zero, circumradius, Rotation3D.Zero);
     public static implicit operator Dodecahedron( int    circumradius ) => new(ReadOnlyPoint3D.Zero, circumradius, Rotation3D.Zero);
 
 
-    [Pure] public static Dodecahedron Create( in ReadOnlyPoint3D center, double circumradius, Rotation3D rotation ) => new(center, circumradius, rotation);
+    [Pure] public static Dodecahedron Create( in ReadOnlyPoint3D center, double circumradius, in Rotation3D rotation ) => new(center, circumradius, rotation);
     [Pure] public static Dodecahedron Create( in ReadOnlyPoint3D center, double circumradius )                      => new(center, circumradius, Rotation3D.Zero);
 
     /// <summary> Builds the solid from the length of one edge rather than the circumradius. </summary>
-    [Pure] public static Dodecahedron FromEdgeLength( in ReadOnlyPoint3D center, double edgeLength, Rotation3D rotation = default ) => new(center, edgeLength / RegularPolyhedra.UnitEdgeLength<Dodecahedron>(), rotation);
+    [Pure] public static Dodecahedron FromEdgeLength( in ReadOnlyPoint3D center, double edgeLength, in Rotation3D rotation = default ) => new(center, edgeLength / RegularPolyhedra.UnitEdgeLength<Dodecahedron>(), rotation);
 
 
     public int CompareTo( Dodecahedron other )
@@ -88,28 +88,28 @@ public readonly partial struct Dodecahedron( ReadOnlyPoint3D center, double circ
     public static bool operator <( Dodecahedron  left, Dodecahedron  right ) => Comparer<Dodecahedron>.Default.Compare(left, right) < 0;
     public static bool operator <=( Dodecahedron  left, Dodecahedron  right ) => Comparer<Dodecahedron>.Default.Compare(left, right) <= 0;
 
-    public static Dodecahedron operator +( Dodecahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static Dodecahedron operator -( Dodecahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static Dodecahedron operator *( Dodecahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
-    public static Dodecahedron operator /( Dodecahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
-    public static Dodecahedron operator +( Dodecahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static Dodecahedron operator -( Dodecahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static Dodecahedron operator *( Dodecahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
-    public static Dodecahedron operator /( Dodecahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
-    public static Dodecahedron operator +( Dodecahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static Dodecahedron operator -( Dodecahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static Dodecahedron operator *( Dodecahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
-    public static Dodecahedron operator /( Dodecahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
-    public static Dodecahedron operator +( Dodecahedron self, int                                              value ) => self.Grow(value);
-    public static Dodecahedron operator -( Dodecahedron self, int                                              value ) => self.Grow(-value);
-    public static Dodecahedron operator *( Dodecahedron self, int                                              value ) => self.Scale(value);
-    public static Dodecahedron operator /( Dodecahedron self, int                                              value ) => self.Scale(1.0 / value);
-    public static Dodecahedron operator +( Dodecahedron self, float                                            value ) => self.Grow(value);
-    public static Dodecahedron operator -( Dodecahedron self, float                                            value ) => self.Grow(-value);
-    public static Dodecahedron operator *( Dodecahedron self, float                                            value ) => self.Scale(value);
-    public static Dodecahedron operator /( Dodecahedron self, float                                            value ) => self.Scale(1.0 / value);
-    public static Dodecahedron operator +( Dodecahedron self, double                                           value ) => self.Grow(value);
-    public static Dodecahedron operator -( Dodecahedron self, double                                           value ) => self.Grow(-value);
-    public static Dodecahedron operator *( Dodecahedron self, double                                           value ) => self.Scale(value);
-    public static Dodecahedron operator /( Dodecahedron self, double                                           value ) => self.Scale(1.0 / value);
+    public static Dodecahedron operator +( in Dodecahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static Dodecahedron operator -( in Dodecahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static Dodecahedron operator *( in Dodecahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
+    public static Dodecahedron operator /( in Dodecahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
+    public static Dodecahedron operator +( in Dodecahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static Dodecahedron operator -( in Dodecahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static Dodecahedron operator *( in Dodecahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
+    public static Dodecahedron operator /( in Dodecahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
+    public static Dodecahedron operator +( in Dodecahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static Dodecahedron operator -( in Dodecahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static Dodecahedron operator *( in Dodecahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
+    public static Dodecahedron operator /( in Dodecahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
+    public static Dodecahedron operator +( in Dodecahedron self, int value) => self.Grow(value);
+    public static Dodecahedron operator -( in Dodecahedron self, int value) => self.Grow(-value);
+    public static Dodecahedron operator *( in Dodecahedron self, int value) => self.Scale(value);
+    public static Dodecahedron operator /( in Dodecahedron self, int value) => self.Scale(1.0 / value);
+    public static Dodecahedron operator +( in Dodecahedron self, float value) => self.Grow(value);
+    public static Dodecahedron operator -( in Dodecahedron self, float value) => self.Grow(-value);
+    public static Dodecahedron operator *( in Dodecahedron self, float value) => self.Scale(value);
+    public static Dodecahedron operator /( in Dodecahedron self, float value) => self.Scale(1.0 / value);
+    public static Dodecahedron operator +( in Dodecahedron self, double value) => self.Grow(value);
+    public static Dodecahedron operator -( in Dodecahedron self, double value) => self.Grow(-value);
+    public static Dodecahedron operator *( in Dodecahedron self, double value) => self.Scale(value);
+    public static Dodecahedron operator /( in Dodecahedron self, double value) => self.Scale(1.0 / value);
 }

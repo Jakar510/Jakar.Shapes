@@ -116,7 +116,7 @@ public readonly struct CalculatedLine( Func<double, double> func ) : IEqualityOp
     */
 
 
-    [Pure] public static CalculatedLine Create( ReadOnlyLine line )
+    [Pure] public static CalculatedLine Create( in ReadOnlyLine line )
     {
         double m = line.Slope();
         double b = line.Start.Y - m * line.Start.X;

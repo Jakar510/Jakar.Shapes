@@ -40,18 +40,18 @@ public readonly partial struct RegularHexahedron( ReadOnlyPoint3D center, double
     Rotation3D IRegularPolyhedron<RegularHexahedron>.Rotation     => Rotation;
 
 
-    public RegularHexahedron( ReadOnlyPoint3D center, double circumradius ) : this(center, circumradius, Rotation3D.Zero) { }
+    public RegularHexahedron( in ReadOnlyPoint3D center, double circumradius ) : this(center, circumradius, Rotation3D.Zero) { }
 
 
     public static implicit operator RegularHexahedron( double circumradius ) => new(ReadOnlyPoint3D.Zero, circumradius, Rotation3D.Zero);
     public static implicit operator RegularHexahedron( int    circumradius ) => new(ReadOnlyPoint3D.Zero, circumradius, Rotation3D.Zero);
 
 
-    [Pure] public static RegularHexahedron Create( in ReadOnlyPoint3D center, double circumradius, Rotation3D rotation ) => new(center, circumradius, rotation);
+    [Pure] public static RegularHexahedron Create( in ReadOnlyPoint3D center, double circumradius, in Rotation3D rotation ) => new(center, circumradius, rotation);
     [Pure] public static RegularHexahedron Create( in ReadOnlyPoint3D center, double circumradius )                      => new(center, circumradius, Rotation3D.Zero);
 
     /// <summary> Builds the solid from the length of one edge rather than the circumradius. </summary>
-    [Pure] public static RegularHexahedron FromEdgeLength( in ReadOnlyPoint3D center, double edgeLength, Rotation3D rotation = default ) => new(center, edgeLength / RegularPolyhedra.UnitEdgeLength<RegularHexahedron>(), rotation);
+    [Pure] public static RegularHexahedron FromEdgeLength( in ReadOnlyPoint3D center, double edgeLength, in Rotation3D rotation = default ) => new(center, edgeLength / RegularPolyhedra.UnitEdgeLength<RegularHexahedron>(), rotation);
 
 
     public int CompareTo( RegularHexahedron other )
@@ -88,28 +88,28 @@ public readonly partial struct RegularHexahedron( ReadOnlyPoint3D center, double
     public static bool operator <( RegularHexahedron  left, RegularHexahedron  right ) => Comparer<RegularHexahedron>.Default.Compare(left, right) < 0;
     public static bool operator <=( RegularHexahedron  left, RegularHexahedron  right ) => Comparer<RegularHexahedron>.Default.Compare(left, right) <= 0;
 
-    public static RegularHexahedron operator +( RegularHexahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static RegularHexahedron operator -( RegularHexahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static RegularHexahedron operator *( RegularHexahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
-    public static RegularHexahedron operator /( RegularHexahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
-    public static RegularHexahedron operator +( RegularHexahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static RegularHexahedron operator -( RegularHexahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static RegularHexahedron operator *( RegularHexahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
-    public static RegularHexahedron operator /( RegularHexahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
-    public static RegularHexahedron operator +( RegularHexahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static RegularHexahedron operator -( RegularHexahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static RegularHexahedron operator *( RegularHexahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
-    public static RegularHexahedron operator /( RegularHexahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
-    public static RegularHexahedron operator +( RegularHexahedron self, int                                              value ) => self.Grow(value);
-    public static RegularHexahedron operator -( RegularHexahedron self, int                                              value ) => self.Grow(-value);
-    public static RegularHexahedron operator *( RegularHexahedron self, int                                              value ) => self.Scale(value);
-    public static RegularHexahedron operator /( RegularHexahedron self, int                                              value ) => self.Scale(1.0 / value);
-    public static RegularHexahedron operator +( RegularHexahedron self, float                                            value ) => self.Grow(value);
-    public static RegularHexahedron operator -( RegularHexahedron self, float                                            value ) => self.Grow(-value);
-    public static RegularHexahedron operator *( RegularHexahedron self, float                                            value ) => self.Scale(value);
-    public static RegularHexahedron operator /( RegularHexahedron self, float                                            value ) => self.Scale(1.0 / value);
-    public static RegularHexahedron operator +( RegularHexahedron self, double                                           value ) => self.Grow(value);
-    public static RegularHexahedron operator -( RegularHexahedron self, double                                           value ) => self.Grow(-value);
-    public static RegularHexahedron operator *( RegularHexahedron self, double                                           value ) => self.Scale(value);
-    public static RegularHexahedron operator /( RegularHexahedron self, double                                           value ) => self.Scale(1.0 / value);
+    public static RegularHexahedron operator +( in RegularHexahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static RegularHexahedron operator -( in RegularHexahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static RegularHexahedron operator *( in RegularHexahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
+    public static RegularHexahedron operator /( in RegularHexahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
+    public static RegularHexahedron operator +( in RegularHexahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static RegularHexahedron operator -( in RegularHexahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static RegularHexahedron operator *( in RegularHexahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
+    public static RegularHexahedron operator /( in RegularHexahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
+    public static RegularHexahedron operator +( in RegularHexahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static RegularHexahedron operator -( in RegularHexahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static RegularHexahedron operator *( in RegularHexahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
+    public static RegularHexahedron operator /( in RegularHexahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
+    public static RegularHexahedron operator +( in RegularHexahedron self, int value) => self.Grow(value);
+    public static RegularHexahedron operator -( in RegularHexahedron self, int value) => self.Grow(-value);
+    public static RegularHexahedron operator *( in RegularHexahedron self, int value) => self.Scale(value);
+    public static RegularHexahedron operator /( in RegularHexahedron self, int value) => self.Scale(1.0 / value);
+    public static RegularHexahedron operator +( in RegularHexahedron self, float value) => self.Grow(value);
+    public static RegularHexahedron operator -( in RegularHexahedron self, float value) => self.Grow(-value);
+    public static RegularHexahedron operator *( in RegularHexahedron self, float value) => self.Scale(value);
+    public static RegularHexahedron operator /( in RegularHexahedron self, float value) => self.Scale(1.0 / value);
+    public static RegularHexahedron operator +( in RegularHexahedron self, double value) => self.Grow(value);
+    public static RegularHexahedron operator -( in RegularHexahedron self, double value) => self.Grow(-value);
+    public static RegularHexahedron operator *( in RegularHexahedron self, double value) => self.Scale(value);
+    public static RegularHexahedron operator /( in RegularHexahedron self, double value) => self.Scale(1.0 / value);
 }

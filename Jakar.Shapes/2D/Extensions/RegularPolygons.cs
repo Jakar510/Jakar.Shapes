@@ -216,18 +216,7 @@ public static class RegularPolygons
 
             if ( distance > self.Circumradius + TOLERANCE ) { return false; }
 
-            Span<ReadOnlyPoint>         corners = stackalloc ReadOnlyPoint[MAX_SIDES];
-            ReadOnlySpan<ReadOnlyPoint> points  = self.Vertices(corners);
-            bool                        inside  = false;
-
-            for ( int i = 0, j = points.Length - 1; i < points.Length; j = i++ )
-            {
-                ReadOnlyPoint p = points[i];
-                ReadOnlyPoint q = points[j];
-                if ( p.Y > point.Y != q.Y > point.Y && point.X < ( q.X - p.X ) * ( point.Y - p.Y ) / ( q.Y - p.Y ) + p.X ) { inside = !inside; }
-            }
-
-            return inside;
+            return SideNormals.Inside(TPolygon.SideCount, self.Rotation, dx, dy, self.Apothem() + TOLERANCE);
         }
 
         /// <summary> True when the two polygons overlap. </summary>

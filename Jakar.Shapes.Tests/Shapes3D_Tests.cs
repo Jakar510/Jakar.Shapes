@@ -412,4 +412,119 @@ public sealed class Shapes3D_Tests : Assert
         AreClose(12, triangle.PathLength(closed: true));
         Assert.That(( triangle + 1 )[0], Is.EqualTo(P(1, 1, 1)));
     }
+
+
+    // ---------------------------------------------------------------------------------------------------------
+    // concrete in-receiver overloads for the eight-corner hexahedra
+    // ---------------------------------------------------------------------------------------------------------
+
+    private static readonly Cube READONLY_CUBE = Cube.FromEdge(new ReadOnlyPoint3D(1, 1, 1), 2);
+
+    private static (double volume, double area, ReadOnlyPoint3D centroid, bool cube, THexahedron scaled) ViaGeneric<THexahedron>( THexahedron self )
+        where THexahedron : struct, IHexahedron<THexahedron> => ( self.Volume(), self.SurfaceArea(), self.Centroid(), self.IsCube(), self.Scale(2) );
+
+    [Test] public void Hexahedron_ConcreteOverloads_MatchGeneric()
+    {
+        Cube                cube = Cube.FromEdge(P(1, 1, 1), 2);
+        ref readonly Cube   r    = ref cube;
+        (double volume, double area, ReadOnlyPoint3D centroid, bool isCube, Cube scaled) = ViaGeneric(cube);
+
+        AreClose(volume, r.Volume());
+        AreClose(volume, READONLY_CUBE.Volume());
+        AreClose(volume, Cube.FromEdge(P(1, 1, 1), 2).Volume());
+        AreClose(area,   r.SurfaceArea());
+        AreClose(centroid, r.Centroid());
+        Assert.That(r.IsCube(),   Is.EqualTo(isCube));
+        Assert.That(r.Scale(2),   Is.EqualTo(scaled));
+        Assert.That(r.Vertices(stackalloc ReadOnlyPoint3D[Hexahedrons.VERTICES]).Length, Is.EqualTo(Hexahedrons.VERTICES));
+        Assert.That(cube,         Is.EqualTo(Cube.FromEdge(P(1, 1, 1), 2)), "the in receiver must not mutate the original");
+
+        Parallelepiped box = Parallelepiped.Create(cube.A, cube.B, cube.C, cube.D, cube.E, cube.F, cube.G, cube.H);
+        AreClose(ViaGeneric(box).volume, box.Volume());
+        Rhombohedron rhombohedron = Rhombohedron.Create(cube.A, cube.B, cube.C, cube.D, cube.E, cube.F, cube.G, cube.H);
+        AreClose(ViaGeneric(rhombohedron).volume, rhombohedron.Volume());
+        Frustum frustum = Frustum.Create(cube.A, cube.B, cube.C, cube.D, cube.E, cube.F, cube.G, cube.H);
+        AreClose(ViaGeneric(frustum).volume, frustum.Volume());
+        Assert.That(frustum.IsFrustum(), Is.True);
+    }
+
+
+    // ---------------------------------------------------------------------------------------------------------
+    // regular polygon / prism containment: the cached side-normal test must agree with ray casting the vertices
+    // ---------------------------------------------------------------------------------------------------------
+
+    private static bool RayCast( ReadOnlySpan<ReadOnlyPoint> polygon, in ReadOnlyPoint point )
+    {
+        bool inside = false;
+        for ( int i = 0, j = polygon.Length - 1; i < polygon.Length; j = i++ )
+        {
+            ReadOnlyPoint p = polygon[i];
+            ReadOnlyPoint q = polygon[j];
+            if ( p.Y > point.Y != q.Y > point.Y && point.X < ( q.X - p.X ) * ( point.Y - p.Y ) / ( q.Y - p.Y ) + p.X ) { inside = !inside; }
+        }
+
+        return inside;
+    }
+
+    private static double SegmentDistance( in ReadOnlyPoint a, in ReadOnlyPoint b, in ReadOnlyPoint p )
+    {
+        double dx = b.X - a.X, dy = b.Y - a.Y;
+        double t  = Math.Clamp(( ( p.X - a.X ) * dx + ( p.Y - a.Y ) * dy ) / ( dx * dx + dy * dy ), 0, 1);
+        double ex = a.X + t * dx - p.X, ey = a.Y + t * dy - p.Y;
+        return Math.Sqrt(ex * ex + ey * ey);
+    }
+
+    private static void CheckPolygonContains<TPolygon>( Random random )
+        where TPolygon : struct, IRegularPolygon<TPolygon>
+    {
+        for ( int n = 0; n < 200; n++ )
+        {
+            TPolygon            polygon  = TPolygon.Create(new ReadOnlyPoint(random.NextDouble() * 4 - 2, random.NextDouble() * 4 - 2), random.NextDouble() * 3 + 0.5, new Radians(random.NextDouble() * 7 - 3.5));
+            ReadOnlySpan<ReadOnlyPoint> vertices = polygon.Vertices(stackalloc ReadOnlyPoint[RegularPolygons.MAX_SIDES]);
+            ReadOnlyPoint       point    = new(polygon.Center.X + random.NextDouble() * 8 - 4, polygon.Center.Y + random.NextDouble() * 8 - 4);
+
+            // skip points within a hair of an edge, where ray casting itself is ambiguous
+            bool nearEdge = false;
+            for ( int i = 0, j = vertices.Length - 1; i < vertices.Length; j = i++ ) { nearEdge |= SegmentDistance(vertices[j], vertices[i], point) < 1e-6; }
+            if ( nearEdge ) { continue; }
+
+            Assert.That(polygon.Contains(point), Is.EqualTo(RayCast(vertices, point)), $"{typeof(TPolygon).Name} {polygon} at {point}");
+        }
+    }
+
+    [Test] public void RegularPolygon_Contains_MatchesRayCasting()
+    {
+        Random random = new(7);
+        CheckPolygonContains<Pentagon>(random);
+        CheckPolygonContains<Hexagon>(random);
+        CheckPolygonContains<Heptagon>(random);
+        CheckPolygonContains<Octagon>(random);
+        CheckPolygonContains<Nonagon>(random);
+        CheckPolygonContains<Decagon>(random);
+    }
+
+    [Test] public void RegularPrism_Contains_MatchesBasePolygon()
+    {
+        Random random = new(11);
+        for ( int n = 0; n < 500; n++ )
+        {
+            HeptagonalPrism prism = new(P(random.NextDouble(), random.NextDouble(), random.NextDouble()), random.NextDouble() * 3 + 0.5, 2, new Radians(random.NextDouble() * 7 - 3.5));
+            ReadOnlyPoint3D point = P(prism.Center.X + random.NextDouble() * 8 - 4, prism.Center.Y + random.NextDouble() * 8 - 4, prism.Center.Z + random.NextDouble() * 1.8 - 0.9);
+            Assert.That(prism.Contains(point), Is.EqualTo(prism.Base.Contains(new ReadOnlyPoint(point.X, point.Y))));
+        }
+    }
+
+
+    [Test] public void Rotation_MatrixMatchesApply()
+    {
+        Rotation3D       rotation = new(new Radians(0.7), new Radians(-0.4), new Radians(1.9));
+        RotationMatrix3D matrix   = rotation.ToMatrix();
+        ReadOnlyPoint3D  point    = P(1.5, -2, 3.25);
+        ReadOnlyPoint3D  origin   = P(-1, 4, 0.5);
+
+        AreClose(rotation.Apply(point),         matrix.Apply(point));
+        AreClose(rotation.Apply(point, origin), matrix.Apply(point, origin));
+        AreClose(point,                         matrix.ApplyInverse(matrix.Apply(point)));
+        AreClose(point,                         Rotation3D.Zero.ToMatrix().Apply(point));
+    }
 }

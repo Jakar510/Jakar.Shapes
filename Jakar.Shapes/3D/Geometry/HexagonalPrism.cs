@@ -41,7 +41,7 @@ public readonly partial struct HexagonalPrism( ReadOnlyPoint3D center, double ci
     [JsonMember(Ignore = true)] public Hexagon Base => new(new ReadOnlyPoint(Center.X, Center.Y), Circumradius, Rotation);
 
 
-    public HexagonalPrism( ReadOnlyPoint3D center, double circumradius, double height ) : this(center, circumradius, height, Radians.Zero) { }
+    public HexagonalPrism( in ReadOnlyPoint3D center, double circumradius, double height ) : this(center, circumradius, height, Radians.Zero) { }
 
 
     /// <summary> Extrudes <paramref name="polygon"/> by <paramref name="height"/>, centred on Z = <paramref name="z"/>. </summary>
@@ -92,28 +92,28 @@ public readonly partial struct HexagonalPrism( ReadOnlyPoint3D center, double ci
     public static bool operator <( HexagonalPrism  left, HexagonalPrism  right ) => Comparer<HexagonalPrism>.Default.Compare(left, right) < 0;
     public static bool operator <=( HexagonalPrism  left, HexagonalPrism  right ) => Comparer<HexagonalPrism>.Default.Compare(left, right) <= 0;
 
-    public static HexagonalPrism operator +( HexagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static HexagonalPrism operator -( HexagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static HexagonalPrism operator *( HexagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
-    public static HexagonalPrism operator /( HexagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
-    public static HexagonalPrism operator +( HexagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static HexagonalPrism operator -( HexagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static HexagonalPrism operator *( HexagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
-    public static HexagonalPrism operator /( HexagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
-    public static HexagonalPrism operator +( HexagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static HexagonalPrism operator -( HexagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static HexagonalPrism operator *( HexagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
-    public static HexagonalPrism operator /( HexagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
-    public static HexagonalPrism operator +( HexagonalPrism self, int                                              value ) => self.Grow(value);
-    public static HexagonalPrism operator -( HexagonalPrism self, int                                              value ) => self.Grow(-value);
-    public static HexagonalPrism operator *( HexagonalPrism self, int                                              value ) => self.Scale(value);
-    public static HexagonalPrism operator /( HexagonalPrism self, int                                              value ) => self.Scale(1.0 / value);
-    public static HexagonalPrism operator +( HexagonalPrism self, float                                            value ) => self.Grow(value);
-    public static HexagonalPrism operator -( HexagonalPrism self, float                                            value ) => self.Grow(-value);
-    public static HexagonalPrism operator *( HexagonalPrism self, float                                            value ) => self.Scale(value);
-    public static HexagonalPrism operator /( HexagonalPrism self, float                                            value ) => self.Scale(1.0 / value);
-    public static HexagonalPrism operator +( HexagonalPrism self, double                                           value ) => self.Grow(value);
-    public static HexagonalPrism operator -( HexagonalPrism self, double                                           value ) => self.Grow(-value);
-    public static HexagonalPrism operator *( HexagonalPrism self, double                                           value ) => self.Scale(value);
-    public static HexagonalPrism operator /( HexagonalPrism self, double                                           value ) => self.Scale(1.0 / value);
+    public static HexagonalPrism operator +( in HexagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static HexagonalPrism operator -( in HexagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static HexagonalPrism operator *( in HexagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
+    public static HexagonalPrism operator /( in HexagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
+    public static HexagonalPrism operator +( in HexagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static HexagonalPrism operator -( in HexagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static HexagonalPrism operator *( in HexagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
+    public static HexagonalPrism operator /( in HexagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
+    public static HexagonalPrism operator +( in HexagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static HexagonalPrism operator -( in HexagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static HexagonalPrism operator *( in HexagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
+    public static HexagonalPrism operator /( in HexagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
+    public static HexagonalPrism operator +( in HexagonalPrism self, int value) => self.Grow(value);
+    public static HexagonalPrism operator -( in HexagonalPrism self, int value) => self.Grow(-value);
+    public static HexagonalPrism operator *( in HexagonalPrism self, int value) => self.Scale(value);
+    public static HexagonalPrism operator /( in HexagonalPrism self, int value) => self.Scale(1.0 / value);
+    public static HexagonalPrism operator +( in HexagonalPrism self, float value) => self.Grow(value);
+    public static HexagonalPrism operator -( in HexagonalPrism self, float value) => self.Grow(-value);
+    public static HexagonalPrism operator *( in HexagonalPrism self, float value) => self.Scale(value);
+    public static HexagonalPrism operator /( in HexagonalPrism self, float value) => self.Scale(1.0 / value);
+    public static HexagonalPrism operator +( in HexagonalPrism self, double value) => self.Grow(value);
+    public static HexagonalPrism operator -( in HexagonalPrism self, double value) => self.Grow(-value);
+    public static HexagonalPrism operator *( in HexagonalPrism self, double value) => self.Scale(value);
+    public static HexagonalPrism operator /( in HexagonalPrism self, double value) => self.Scale(1.0 / value);
 }

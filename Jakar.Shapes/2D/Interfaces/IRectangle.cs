@@ -20,16 +20,16 @@ public interface IRectangle<TSelf> : IShape<TSelf>, IShapeSize, IShapeLocation
     [Pure] public abstract static TSelf Create( double x, double y, double width, double height );
     [Pure] public abstract static TSelf Create<TPoint>( params ReadOnlySpan<TPoint> points )
         where TPoint : struct, IPoint<TPoint>;
-    [Pure] public abstract static TSelf Create<TPoint>( in TPoint topLeft, in TPoint bottomRight )
+    [Pure] public abstract static TSelf Create<TPoint>( TPoint topLeft, TPoint bottomRight )
         where TPoint : struct, IPoint<TPoint>;
-    [Pure] public abstract static TSelf Create<TPoint, TSize>( in TPoint point, in TSize size )
+    [Pure] public abstract static TSelf Create<TPoint, TSize>( TPoint point, TSize size )
         where TPoint : struct, IPoint<TPoint>
         where TSize : struct, ISize<TSize>;
-    [Pure] public abstract static TSelf Create<TRectangle>( in TRectangle rectangle )
+    [Pure] public abstract static TSelf Create<TRectangle>( TRectangle rectangle )
         where TRectangle : struct, IRectangle<TRectangle>;
-    [Pure] public abstract static TSelf Create<TRectangle>( in TRectangle rectangle, in ReadOnlyThickness padding )
+    [Pure] public abstract static TSelf Create<TRectangle>( TRectangle rectangle, in ReadOnlyThickness padding )
         where TRectangle : struct, IRectangle<TRectangle>;
-    [Pure] public abstract static TSelf Create<TSize>( double x, double y, in TSize size )
+    [Pure] public abstract static TSelf Create<TSize>( double x, double y, TSize size )
         where TSize : struct, ISize<TSize>;
 
 

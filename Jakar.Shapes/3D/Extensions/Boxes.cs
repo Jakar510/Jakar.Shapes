@@ -54,11 +54,11 @@ public static class Boxes
         public TBox   BoundingBox()    => self;
 
 
-        public bool Contains<TPoint>( in TPoint point )
+        public bool Contains<TPoint>( TPoint point )
             where TPoint : struct, IPoint3D<TPoint> => point.X >= self.X && point.X <= self.MaxX() && point.Y >= self.Y && point.Y <= self.MaxY() && point.Z >= self.Z && point.Z <= self.MaxZ();
 
         /// <summary> Whether <paramref name="other"/> lies wholly inside this box. </summary>
-        public bool Encloses<TOther>( in TOther other )
+        public bool Encloses<TOther>( TOther other )
             where TOther : struct, IBox<TOther> => other.X >= self.X && other.Y >= self.Y && other.Z >= self.Z && other.X + other.Width <= self.MaxX() && other.Y + other.Height <= self.MaxY() && other.Z + other.Depth <= self.MaxZ();
 
         public bool ContainsAll<TPoint>( params ReadOnlySpan<TPoint> points )
@@ -66,7 +66,7 @@ public static class Boxes
         {
             foreach ( ref readonly TPoint point in points )
             {
-                if ( !self.Contains(in point) ) { return false; }
+                if ( !self.Contains(point) ) { return false; }
             }
 
             return true;
@@ -76,18 +76,18 @@ public static class Boxes
         {
             foreach ( ref readonly TPoint point in points )
             {
-                if ( self.Contains(in point) ) { return true; }
+                if ( self.Contains(point) ) { return true; }
             }
 
             return false;
         }
 
         /// <summary> Whether the two boxes overlap or touch. </summary>
-        public bool IntersectsWith<TOther>( in TOther other )
+        public bool IntersectsWith<TOther>( TOther other )
             where TOther : struct, IBox<TOther> => self.X <= other.X + other.Width && other.X <= self.MaxX() && self.Y <= other.Y + other.Height && other.Y <= self.MaxY() && self.Z <= other.Z + other.Depth && other.Z <= self.MaxZ();
 
         /// <summary> The smallest box holding both. </summary>
-        [Pure] public TBox Union<TOther>( in TOther other )
+        [Pure] public TBox Union<TOther>( TOther other )
             where TOther : struct, IBox<TOther>
         {
             double x = Math.Min(self.X, other.X);
@@ -97,10 +97,10 @@ public static class Boxes
         }
 
         /// <summary> The overlap of the two boxes; <c>Zero</c> when they do not intersect. </summary>
-        [Pure] public TBox Intersection<TOther>( in TOther other )
+        [Pure] public TBox Intersection<TOther>( TOther other )
             where TOther : struct, IBox<TOther>
         {
-            if ( !self.IntersectsWith(in other) ) { return TBox.Zero; }
+            if ( !self.IntersectsWith(other) ) { return TBox.Zero; }
 
             double x = Math.Max(self.X, other.X);
             double y = Math.Max(self.Y, other.Y);

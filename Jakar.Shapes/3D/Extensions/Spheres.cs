@@ -37,10 +37,10 @@ public static class Spheres
         /// <summary> Distance from the surface to <paramref name="point"/>: positive outside, negative inside. </summary>
         public double DistanceTo( in ReadOnlyPoint3D point ) => self.Center.DistanceTo(point) - self.Radius;
 
-        public bool Intersects<TOther>( in TOther other )
+        public bool Intersects<TOther>( TOther other )
             where TOther : struct, ISphere<TOther> => self.Center.DistanceTo(other.Center) <= self.Radius + other.Radius + TOLERANCE;
 
-        public bool Encloses<TOther>( in TOther other )
+        public bool Encloses<TOther>( TOther other )
             where TOther : struct, ISphere<TOther> => self.Center.DistanceTo(other.Center) + other.Radius <= self.Radius + TOLERANCE;
 
         public bool Intersects( in ReadOnlyBox box )
@@ -53,7 +53,7 @@ public static class Spheres
 
 
         /// <summary> Secant when the line passes through the interior, tangent when it only touches the surface, otherwise disjoint. </summary>
-        public SphereLineRelation GetLineRelation<TLine>( in TLine line )
+        public SphereLineRelation GetLineRelation<TLine>( TLine line )
             where TLine : struct, ILine3D<TLine>
         {
             double distance = line.DistanceTo(self.Center);
@@ -63,12 +63,12 @@ public static class Spheres
                        ? SphereLineRelation.Secant
                        : SphereLineRelation.Disjoint;
         }
-        public bool IsTangent<TLine>( in TLine line )
-            where TLine : struct, ILine3D<TLine> => self.GetLineRelation(in line) is SphereLineRelation.Tangent;
-        public bool IsSecant<TLine>( in TLine line )
-            where TLine : struct, ILine3D<TLine> => self.GetLineRelation(in line) is SphereLineRelation.Secant;
-        public bool IsDisjoint<TLine>( in TLine line )
-            where TLine : struct, ILine3D<TLine> => self.GetLineRelation(in line) is SphereLineRelation.Disjoint;
+        public bool IsTangent<TLine>( TLine line )
+            where TLine : struct, ILine3D<TLine> => self.GetLineRelation(line) is SphereLineRelation.Tangent;
+        public bool IsSecant<TLine>( TLine line )
+            where TLine : struct, ILine3D<TLine> => self.GetLineRelation(line) is SphereLineRelation.Secant;
+        public bool IsDisjoint<TLine>( TLine line )
+            where TLine : struct, ILine3D<TLine> => self.GetLineRelation(line) is SphereLineRelation.Disjoint;
 
 
         [Pure] public TSphere Scale( double factor ) => TSphere.Create(self.Center, self.Radius * factor);
@@ -77,7 +77,7 @@ public static class Spheres
         [Pure] public TSphere MoveTo( in ReadOnlyPoint3D center ) => TSphere.Create(center, self.Radius);
 
         /// <summary> Rotates the centre about <paramref name="origin"/>; a sphere looks the same however it is turned about its own centre. </summary>
-        [Pure] public TSphere Rotate( Rotation3D rotation, in ReadOnlyPoint3D origin ) => TSphere.Create(rotation.Apply(self.Center, origin), self.Radius);
+        [Pure] public TSphere Rotate( in Rotation3D rotation, in ReadOnlyPoint3D origin ) => TSphere.Create(rotation.Apply(self.Center, origin), self.Radius);
 
         [Pure] public TSphere Round() => TSphere.Create(self.Center.Round(), Math.Round(self.Radius));
         [Pure] public TSphere Floor() => TSphere.Create(self.Center.Floor(), Math.Floor(self.Radius));

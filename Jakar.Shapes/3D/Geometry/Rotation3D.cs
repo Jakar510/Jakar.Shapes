@@ -27,49 +27,27 @@ public readonly partial struct Rotation3D( Radians yaw, Radians pitch, Radians r
 
 
     /// <summary> Rotates <paramref name="point"/> about the origin. </summary>
-    [Pure] public ReadOnlyPoint3D Apply( in ReadOnlyPoint3D point )
-    {
-        if ( IsZero ) { return point; }
-
-        Matrix(out double m00, out double m01, out double m02, out double m10, out double m11, out double m12, out double m20, out double m21, out double m22);
-
-        return new ReadOnlyPoint3D(m00 * point.X + m01 * point.Y + m02 * point.Z,
-                                   m10 * point.X + m11 * point.Y + m12 * point.Z,
-                                   m20 * point.X + m21 * point.Y + m22 * point.Z);
-    }
+    [Pure] public ReadOnlyPoint3D Apply( in ReadOnlyPoint3D point ) => IsZero ? point : ToMatrix().Apply(point);
 
     /// <summary> Rotates <paramref name="point"/> about <paramref name="origin"/>. </summary>
     [Pure] public ReadOnlyPoint3D Apply( in ReadOnlyPoint3D point, in ReadOnlyPoint3D origin ) => Apply(point - origin) + origin;
 
     /// <summary> Undoes <see cref="Apply(in ReadOnlyPoint3D)"/>: the rotation matrix is orthonormal, so its inverse is its transpose. </summary>
-    [Pure] public ReadOnlyPoint3D ApplyInverse( in ReadOnlyPoint3D point )
+    [Pure] public ReadOnlyPoint3D ApplyInverse( in ReadOnlyPoint3D point ) => IsZero ? point : ToMatrix().ApplyInverse(point);
+
+
+    /// <summary> The rotation as a matrix, R = Rz(yaw) · Ry(pitch) · Rx(roll). Use it to rotate many points with one set of sines and cosines. </summary>
+    [Pure] public RotationMatrix3D ToMatrix()
     {
-        if ( IsZero ) { return point; }
+        if ( IsZero ) { return RotationMatrix3D.Identity; }
 
-        Matrix(out double m00, out double m01, out double m02, out double m10, out double m11, out double m12, out double m20, out double m21, out double m22);
-
-        return new ReadOnlyPoint3D(m00 * point.X + m10 * point.Y + m20 * point.Z,
-                                   m01 * point.X + m11 * point.Y + m21 * point.Z,
-                                   m02 * point.X + m12 * point.Y + m22 * point.Z);
-    }
-
-
-    // R = Rz(yaw) * Ry(pitch) * Rx(roll)
-    private void Matrix( out double m00, out double m01, out double m02, out double m10, out double m11, out double m12, out double m20, out double m21, out double m22 )
-    {
         ( double sy, double cy ) = Math.SinCos(Yaw.Value);
         ( double sp, double cp ) = Math.SinCos(Pitch.Value);
         ( double sr, double cr ) = Math.SinCos(Roll.Value);
 
-        m00 = cy * cp;
-        m01 = cy * sp * sr - sy * cr;
-        m02 = cy * sp * cr + sy * sr;
-        m10 = sy * cp;
-        m11 = sy * sp * sr + cy * cr;
-        m12 = sy * sp * cr - cy * sr;
-        m20 = -sp;
-        m21 = cp * sr;
-        m22 = cp * cr;
+        return new RotationMatrix3D(cy * cp, cy * sp * sr - sy * cr, cy * sp * cr + sy * sr,
+                                    sy * cp, sy * sp * sr + cy * cr, sy * sp * cr - cy * sr,
+                                    -sp,     cp * sr,                cp * cr);
     }
 
 

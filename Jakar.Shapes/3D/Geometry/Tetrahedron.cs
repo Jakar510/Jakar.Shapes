@@ -34,7 +34,7 @@ public readonly partial struct Tetrahedron( ReadOnlyPoint3D a, ReadOnlyPoint3D b
 
 
 
-    [Pure] public static Tetrahedron Create( ReadOnlyPoint3D a, ReadOnlyPoint3D b, ReadOnlyPoint3D c, ReadOnlyPoint3D d ) => new(a, b, c, d);
+    [Pure] public static Tetrahedron Create( in ReadOnlyPoint3D a, in ReadOnlyPoint3D b, in ReadOnlyPoint3D c, in ReadOnlyPoint3D d ) => new(a, b, c, d);
 
 
     public int CompareTo( Tetrahedron other )
@@ -78,28 +78,28 @@ public readonly partial struct Tetrahedron( ReadOnlyPoint3D a, ReadOnlyPoint3D b
     public static Tetrahedron operator -( Tetrahedron self, Tetrahedron                                      value ) => Create(self.A - value.A, self.B - value.B, self.C - value.C, self.D - value.D);
     public static Tetrahedron operator *( Tetrahedron self, Tetrahedron                                      value ) => Create(self.A * value.A, self.B * value.B, self.C * value.C, self.D * value.D);
     public static Tetrahedron operator /( Tetrahedron self, Tetrahedron                                      value ) => Create(self.A / value.A, self.B / value.B, self.C / value.C, self.D / value.D);
-    public static Tetrahedron operator +( Tetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => Create(self.A + value, self.B + value, self.C + value, self.D + value);
-    public static Tetrahedron operator -( Tetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => Create(self.A - value, self.B - value, self.C - value, self.D - value);
-    public static Tetrahedron operator *( Tetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => Create(self.A * value, self.B * value, self.C * value, self.D * value);
-    public static Tetrahedron operator /( Tetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => Create(self.A / value, self.B / value, self.C / value, self.D / value);
-    public static Tetrahedron operator +( Tetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => Create(self.A + value, self.B + value, self.C + value, self.D + value);
-    public static Tetrahedron operator -( Tetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => Create(self.A - value, self.B - value, self.C - value, self.D - value);
-    public static Tetrahedron operator *( Tetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => Create(self.A * value, self.B * value, self.C * value, self.D * value);
-    public static Tetrahedron operator /( Tetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => Create(self.A / value, self.B / value, self.C / value, self.D / value);
-    public static Tetrahedron operator +( Tetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => Create(self.A + value, self.B + value, self.C + value, self.D + value);
-    public static Tetrahedron operator -( Tetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => Create(self.A - value, self.B - value, self.C - value, self.D - value);
-    public static Tetrahedron operator *( Tetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => Create(self.A * value, self.B * value, self.C * value, self.D * value);
-    public static Tetrahedron operator /( Tetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => Create(self.A / value, self.B / value, self.C / value, self.D / value);
-    public static Tetrahedron operator +( Tetrahedron self, int                                              value ) => Create(self.A + value, self.B + value, self.C + value, self.D + value);
-    public static Tetrahedron operator -( Tetrahedron self, int                                              value ) => Create(self.A - value, self.B - value, self.C - value, self.D - value);
-    public static Tetrahedron operator *( Tetrahedron self, int                                              value ) => Create(self.A * value, self.B * value, self.C * value, self.D * value);
-    public static Tetrahedron operator /( Tetrahedron self, int                                              value ) => Create(self.A / value, self.B / value, self.C / value, self.D / value);
-    public static Tetrahedron operator +( Tetrahedron self, float                                            value ) => Create(self.A + value, self.B + value, self.C + value, self.D + value);
-    public static Tetrahedron operator -( Tetrahedron self, float                                            value ) => Create(self.A - value, self.B - value, self.C - value, self.D - value);
-    public static Tetrahedron operator *( Tetrahedron self, float                                            value ) => Create(self.A * value, self.B * value, self.C * value, self.D * value);
-    public static Tetrahedron operator /( Tetrahedron self, float                                            value ) => Create(self.A / value, self.B / value, self.C / value, self.D / value);
-    public static Tetrahedron operator +( Tetrahedron self, double                                           value ) => Create(self.A + value, self.B + value, self.C + value, self.D + value);
-    public static Tetrahedron operator -( Tetrahedron self, double                                           value ) => Create(self.A - value, self.B - value, self.C - value, self.D - value);
-    public static Tetrahedron operator *( Tetrahedron self, double                                           value ) => Create(self.A * value, self.B * value, self.C * value, self.D * value);
-    public static Tetrahedron operator /( Tetrahedron self, double                                           value ) => Create(self.A / value, self.B / value, self.C / value, self.D / value);
+    public static Tetrahedron operator +( in Tetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => Create(self.A + value, self.B + value, self.C + value, self.D + value);
+    public static Tetrahedron operator -( in Tetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => Create(self.A - value, self.B - value, self.C - value, self.D - value);
+    public static Tetrahedron operator *( in Tetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => Create(self.A * value, self.B * value, self.C * value, self.D * value);
+    public static Tetrahedron operator /( in Tetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => Create(self.A / value, self.B / value, self.C / value, self.D / value);
+    public static Tetrahedron operator +( in Tetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => Create(self.A + value, self.B + value, self.C + value, self.D + value);
+    public static Tetrahedron operator -( in Tetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => Create(self.A - value, self.B - value, self.C - value, self.D - value);
+    public static Tetrahedron operator *( in Tetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => Create(self.A * value, self.B * value, self.C * value, self.D * value);
+    public static Tetrahedron operator /( in Tetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => Create(self.A / value, self.B / value, self.C / value, self.D / value);
+    public static Tetrahedron operator +( in Tetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => Create(self.A + value, self.B + value, self.C + value, self.D + value);
+    public static Tetrahedron operator -( in Tetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => Create(self.A - value, self.B - value, self.C - value, self.D - value);
+    public static Tetrahedron operator *( in Tetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => Create(self.A * value, self.B * value, self.C * value, self.D * value);
+    public static Tetrahedron operator /( in Tetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => Create(self.A / value, self.B / value, self.C / value, self.D / value);
+    public static Tetrahedron operator +( in Tetrahedron self, int value) => Create(self.A + value, self.B + value, self.C + value, self.D + value);
+    public static Tetrahedron operator -( in Tetrahedron self, int value) => Create(self.A - value, self.B - value, self.C - value, self.D - value);
+    public static Tetrahedron operator *( in Tetrahedron self, int value) => Create(self.A * value, self.B * value, self.C * value, self.D * value);
+    public static Tetrahedron operator /( in Tetrahedron self, int value) => Create(self.A / value, self.B / value, self.C / value, self.D / value);
+    public static Tetrahedron operator +( in Tetrahedron self, float value) => Create(self.A + value, self.B + value, self.C + value, self.D + value);
+    public static Tetrahedron operator -( in Tetrahedron self, float value) => Create(self.A - value, self.B - value, self.C - value, self.D - value);
+    public static Tetrahedron operator *( in Tetrahedron self, float value) => Create(self.A * value, self.B * value, self.C * value, self.D * value);
+    public static Tetrahedron operator /( in Tetrahedron self, float value) => Create(self.A / value, self.B / value, self.C / value, self.D / value);
+    public static Tetrahedron operator +( in Tetrahedron self, double value) => Create(self.A + value, self.B + value, self.C + value, self.D + value);
+    public static Tetrahedron operator -( in Tetrahedron self, double value) => Create(self.A - value, self.B - value, self.C - value, self.D - value);
+    public static Tetrahedron operator *( in Tetrahedron self, double value) => Create(self.A * value, self.B * value, self.C * value, self.D * value);
+    public static Tetrahedron operator /( in Tetrahedron self, double value) => Create(self.A / value, self.B / value, self.C / value, self.D / value);
 }

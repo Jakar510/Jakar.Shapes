@@ -29,5 +29,5 @@ public interface IHexahedron<TSelf> : IShape3D<TSelf>, IShapeLocation3D
     ReadOnlyPoint3D H { get; }
 
 
-    [Pure] public abstract static TSelf Create( ReadOnlyPoint3D a, ReadOnlyPoint3D b, ReadOnlyPoint3D c, ReadOnlyPoint3D d, ReadOnlyPoint3D e, ReadOnlyPoint3D f, ReadOnlyPoint3D g, ReadOnlyPoint3D h );
+    [Pure] public abstract static TSelf Create( in ReadOnlyPoint3D a, in ReadOnlyPoint3D b, in ReadOnlyPoint3D c, in ReadOnlyPoint3D d, in ReadOnlyPoint3D e, in ReadOnlyPoint3D f, in ReadOnlyPoint3D g, in ReadOnlyPoint3D h );
 }

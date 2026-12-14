@@ -14,5 +14,5 @@ public interface ITetrahedron<TSelf> : IShape3D<TSelf>, IShapeLocation3D
     ReadOnlyPoint3D D { get; }
 
 
-    [Pure] public abstract static TSelf Create( ReadOnlyPoint3D a, ReadOnlyPoint3D b, ReadOnlyPoint3D c, ReadOnlyPoint3D d );
+    [Pure] public abstract static TSelf Create( in ReadOnlyPoint3D a, in ReadOnlyPoint3D b, in ReadOnlyPoint3D c, in ReadOnlyPoint3D d );
 }

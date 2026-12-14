@@ -17,8 +17,8 @@ public interface ILine<TSelf, TPoint> : IShape<TSelf>
     [Pure] public abstract static TSelf Create( in TPoint start, in TPoint end, bool isFinite = true );
 
 
-    public abstract static TSelf operator &( TSelf self, TPoint other );
-    public abstract static TSelf operator ^( TSelf self, TPoint other );
+    public abstract static TSelf operator &( in TSelf self, TPoint other);
+    public abstract static TSelf operator ^( in TSelf self, TPoint other);
 }
 
 
@@ -26,6 +26,6 @@ public interface ILine<TSelf, TPoint> : IShape<TSelf>
 public interface ILine<TSelf> : ILine<TSelf, ReadOnlyPoint>
     where TSelf : struct, ILine<TSelf>, IJsonSerializable<TSelf>
 {
-    public abstract static TSelf operator &( TSelf self, ReadOnlyPointF other );
-    public abstract static TSelf operator ^( TSelf self, ReadOnlyPointF other );
+    public abstract static TSelf operator &( in TSelf self, ReadOnlyPointF other);
+    public abstract static TSelf operator ^( in TSelf self, ReadOnlyPointF other);
 }

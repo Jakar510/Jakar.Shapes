@@ -90,8 +90,12 @@ public static class Tetrahedrons
             return TTetrahedron.Create(o + ( self.A - o ) * factor, o + ( self.B - o ) * factor, o + ( self.C - o ) * factor, o + ( self.D - o ) * factor);
         }
         [Pure] public TTetrahedron Translate( double xOffset, double yOffset, double zOffset ) => self + ( xOffset, yOffset, zOffset );
-        [Pure] public TTetrahedron Rotate( Rotation3D rotation ) => self.Rotate(rotation, self.Centroid());
-        [Pure] public TTetrahedron Rotate( Rotation3D rotation, in ReadOnlyPoint3D origin ) => TTetrahedron.Create(rotation.Apply(self.A, origin), rotation.Apply(self.B, origin), rotation.Apply(self.C, origin), rotation.Apply(self.D, origin));
+        [Pure] public TTetrahedron Rotate( in Rotation3D rotation ) => self.Rotate(rotation, self.Centroid());
+        [Pure] public TTetrahedron Rotate( in Rotation3D rotation, in ReadOnlyPoint3D origin )
+        {
+            RotationMatrix3D matrix = rotation.ToMatrix();
+            return TTetrahedron.Create(matrix.Apply(self.A, origin), matrix.Apply(self.B, origin), matrix.Apply(self.C, origin), matrix.Apply(self.D, origin));
+        }
         [Pure] public TTetrahedron Round() => TTetrahedron.Create(self.A.Round(), self.B.Round(), self.C.Round(), self.D.Round());
         [Pure] public TTetrahedron Floor() => TTetrahedron.Create(self.A.Floor(), self.B.Floor(), self.C.Floor(), self.D.Floor());
         [Pure] public TTetrahedron Abs()   => TTetrahedron.Create(self.A.Abs(),   self.B.Abs(),   self.C.Abs(),   self.D.Abs());

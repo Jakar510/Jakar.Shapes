@@ -40,18 +40,18 @@ public readonly partial struct Icosahedron( ReadOnlyPoint3D center, double circu
     Rotation3D IRegularPolyhedron<Icosahedron>.Rotation     => Rotation;
 
 
-    public Icosahedron( ReadOnlyPoint3D center, double circumradius ) : this(center, circumradius, Rotation3D.Zero) { }
+    public Icosahedron( in ReadOnlyPoint3D center, double circumradius ) : this(center, circumradius, Rotation3D.Zero) { }
 
 
     public static implicit operator Icosahedron( double circumradius ) => new(ReadOnlyPoint3D.Zero, circumradius, Rotation3D.Zero);
     public static implicit operator Icosahedron( int    circumradius ) => new(ReadOnlyPoint3D.Zero, circumradius, Rotation3D.Zero);
 
 
-    [Pure] public static Icosahedron Create( in ReadOnlyPoint3D center, double circumradius, Rotation3D rotation ) => new(center, circumradius, rotation);
+    [Pure] public static Icosahedron Create( in ReadOnlyPoint3D center, double circumradius, in Rotation3D rotation ) => new(center, circumradius, rotation);
     [Pure] public static Icosahedron Create( in ReadOnlyPoint3D center, double circumradius )                      => new(center, circumradius, Rotation3D.Zero);
 
     /// <summary> Builds the solid from the length of one edge rather than the circumradius. </summary>
-    [Pure] public static Icosahedron FromEdgeLength( in ReadOnlyPoint3D center, double edgeLength, Rotation3D rotation = default ) => new(center, edgeLength / RegularPolyhedra.UnitEdgeLength<Icosahedron>(), rotation);
+    [Pure] public static Icosahedron FromEdgeLength( in ReadOnlyPoint3D center, double edgeLength, in Rotation3D rotation = default ) => new(center, edgeLength / RegularPolyhedra.UnitEdgeLength<Icosahedron>(), rotation);
 
 
     public int CompareTo( Icosahedron other )
@@ -88,28 +88,28 @@ public readonly partial struct Icosahedron( ReadOnlyPoint3D center, double circu
     public static bool operator <( Icosahedron  left, Icosahedron  right ) => Comparer<Icosahedron>.Default.Compare(left, right) < 0;
     public static bool operator <=( Icosahedron  left, Icosahedron  right ) => Comparer<Icosahedron>.Default.Compare(left, right) <= 0;
 
-    public static Icosahedron operator +( Icosahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static Icosahedron operator -( Icosahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static Icosahedron operator *( Icosahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
-    public static Icosahedron operator /( Icosahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
-    public static Icosahedron operator +( Icosahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static Icosahedron operator -( Icosahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static Icosahedron operator *( Icosahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
-    public static Icosahedron operator /( Icosahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
-    public static Icosahedron operator +( Icosahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static Icosahedron operator -( Icosahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static Icosahedron operator *( Icosahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
-    public static Icosahedron operator /( Icosahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
-    public static Icosahedron operator +( Icosahedron self, int                                              value ) => self.Grow(value);
-    public static Icosahedron operator -( Icosahedron self, int                                              value ) => self.Grow(-value);
-    public static Icosahedron operator *( Icosahedron self, int                                              value ) => self.Scale(value);
-    public static Icosahedron operator /( Icosahedron self, int                                              value ) => self.Scale(1.0 / value);
-    public static Icosahedron operator +( Icosahedron self, float                                            value ) => self.Grow(value);
-    public static Icosahedron operator -( Icosahedron self, float                                            value ) => self.Grow(-value);
-    public static Icosahedron operator *( Icosahedron self, float                                            value ) => self.Scale(value);
-    public static Icosahedron operator /( Icosahedron self, float                                            value ) => self.Scale(1.0 / value);
-    public static Icosahedron operator +( Icosahedron self, double                                           value ) => self.Grow(value);
-    public static Icosahedron operator -( Icosahedron self, double                                           value ) => self.Grow(-value);
-    public static Icosahedron operator *( Icosahedron self, double                                           value ) => self.Scale(value);
-    public static Icosahedron operator /( Icosahedron self, double                                           value ) => self.Scale(1.0 / value);
+    public static Icosahedron operator +( in Icosahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static Icosahedron operator -( in Icosahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static Icosahedron operator *( in Icosahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
+    public static Icosahedron operator /( in Icosahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
+    public static Icosahedron operator +( in Icosahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static Icosahedron operator -( in Icosahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static Icosahedron operator *( in Icosahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
+    public static Icosahedron operator /( in Icosahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
+    public static Icosahedron operator +( in Icosahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static Icosahedron operator -( in Icosahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static Icosahedron operator *( in Icosahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
+    public static Icosahedron operator /( in Icosahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
+    public static Icosahedron operator +( in Icosahedron self, int value) => self.Grow(value);
+    public static Icosahedron operator -( in Icosahedron self, int value) => self.Grow(-value);
+    public static Icosahedron operator *( in Icosahedron self, int value) => self.Scale(value);
+    public static Icosahedron operator /( in Icosahedron self, int value) => self.Scale(1.0 / value);
+    public static Icosahedron operator +( in Icosahedron self, float value) => self.Grow(value);
+    public static Icosahedron operator -( in Icosahedron self, float value) => self.Grow(-value);
+    public static Icosahedron operator *( in Icosahedron self, float value) => self.Scale(value);
+    public static Icosahedron operator /( in Icosahedron self, float value) => self.Scale(1.0 / value);
+    public static Icosahedron operator +( in Icosahedron self, double value) => self.Grow(value);
+    public static Icosahedron operator -( in Icosahedron self, double value) => self.Grow(-value);
+    public static Icosahedron operator *( in Icosahedron self, double value) => self.Scale(value);
+    public static Icosahedron operator /( in Icosahedron self, double value) => self.Scale(1.0 / value);
 }

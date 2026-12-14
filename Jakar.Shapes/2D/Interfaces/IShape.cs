@@ -12,30 +12,30 @@ public interface IShape<TSelf> : IValidator, IFormattable, IJsonSerializable<TSe
     public abstract static ref readonly TSelf Zero    { get; }
 
 
-    public abstract static TSelf operator +( TSelf self, int                              other );
-    public abstract static TSelf operator +( TSelf self, float                            other );
-    public abstract static TSelf operator +( TSelf self, double                           other );
-    public abstract static TSelf operator -( TSelf self, int                              other );
-    public abstract static TSelf operator -( TSelf self, float                            other );
-    public abstract static TSelf operator -( TSelf self, double                           other );
-    public abstract static TSelf operator *( TSelf self, int                              other );
-    public abstract static TSelf operator *( TSelf self, float                            other );
-    public abstract static TSelf operator *( TSelf self, double                           other );
-    public abstract static TSelf operator /( TSelf self, int                              other );
-    public abstract static TSelf operator /( TSelf self, float                            other );
-    public abstract static TSelf operator /( TSelf self, double                           other );
-    public abstract static TSelf operator +( TSelf self, (int xOffset, int yOffset)       other );
-    public abstract static TSelf operator +( TSelf self, (float xOffset, float yOffset)   other );
-    public abstract static TSelf operator +( TSelf self, (double xOffset, double yOffset) other );
-    public abstract static TSelf operator -( TSelf self, (int xOffset, int yOffset)       other );
-    public abstract static TSelf operator -( TSelf self, (float xOffset, float yOffset)   other );
-    public abstract static TSelf operator -( TSelf self, (double xOffset, double yOffset) other );
-    public abstract static TSelf operator *( TSelf self, (int xOffset, int yOffset)       other );
-    public abstract static TSelf operator *( TSelf self, (float xOffset, float yOffset)   other );
-    public abstract static TSelf operator *( TSelf self, (double xOffset, double yOffset) other );
-    public abstract static TSelf operator /( TSelf self, (int xOffset, int yOffset)       other );
-    public abstract static TSelf operator /( TSelf self, (float xOffset, float yOffset)   other );
-    public abstract static TSelf operator /( TSelf self, (double xOffset, double yOffset) other );
+    public abstract static TSelf operator +( in TSelf self, int                              other );
+    public abstract static TSelf operator +( in TSelf self, float                            other );
+    public abstract static TSelf operator +( in TSelf self, double                           other );
+    public abstract static TSelf operator -( in TSelf self, int                              other );
+    public abstract static TSelf operator -( in TSelf self, float                            other );
+    public abstract static TSelf operator -( in TSelf self, double                           other );
+    public abstract static TSelf operator *( in TSelf self, int                              other );
+    public abstract static TSelf operator *( in TSelf self, float                            other );
+    public abstract static TSelf operator *( in TSelf self, double                           other );
+    public abstract static TSelf operator /( in TSelf self, int                              other );
+    public abstract static TSelf operator /( in TSelf self, float                            other );
+    public abstract static TSelf operator /( in TSelf self, double                           other );
+    public abstract static TSelf operator +( in TSelf self, (int xOffset, int yOffset)       other );
+    public abstract static TSelf operator +( in TSelf self, (float xOffset, float yOffset)   other );
+    public abstract static TSelf operator +( in TSelf self, (double xOffset, double yOffset) other );
+    public abstract static TSelf operator -( in TSelf self, (int xOffset, int yOffset)       other );
+    public abstract static TSelf operator -( in TSelf self, (float xOffset, float yOffset)   other );
+    public abstract static TSelf operator -( in TSelf self, (double xOffset, double yOffset) other );
+    public abstract static TSelf operator *( in TSelf self, (int xOffset, int yOffset)       other );
+    public abstract static TSelf operator *( in TSelf self, (float xOffset, float yOffset)   other );
+    public abstract static TSelf operator *( in TSelf self, (double xOffset, double yOffset) other );
+    public abstract static TSelf operator /( in TSelf self, (int xOffset, int yOffset)       other );
+    public abstract static TSelf operator /( in TSelf self, (float xOffset, float yOffset)   other );
+    public abstract static TSelf operator /( in TSelf self, (double xOffset, double yOffset) other );
 }
 
 

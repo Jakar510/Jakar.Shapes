@@ -98,18 +98,7 @@ public static class RegularPrisms
         {
             if ( Math.Abs(point.Z - self.Center.Z) > self.Height / 2 + TOLERANCE ) { return false; }
 
-            int    sides   = TPrism.SideCount;
-            double dx      = point.X - self.Center.X;
-            double dy      = point.Y - self.Center.Y;
-            double apothem = self.Apothem() + TOLERANCE;
-            for ( int i = 0; i < sides; i++ )
-            {
-                // The outward normal of side i points midway between vertices i and i + 1.
-                ( double sin, double cos ) = Math.SinCos(self.Rotation.Value + ( 2 * i + 1 ) * Math.PI / sides);
-                if ( dx * cos + dy * sin > apothem ) { return false; }
-            }
-
-            return true;
+            return SideNormals.Inside(TPrism.SideCount, self.Rotation, point.X - self.Center.X, point.Y - self.Center.Y, self.Apothem() + TOLERANCE);
         }
 
 

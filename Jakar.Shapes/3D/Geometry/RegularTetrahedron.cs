@@ -40,18 +40,18 @@ public readonly partial struct RegularTetrahedron( ReadOnlyPoint3D center, doubl
     Rotation3D IRegularPolyhedron<RegularTetrahedron>.Rotation     => Rotation;
 
 
-    public RegularTetrahedron( ReadOnlyPoint3D center, double circumradius ) : this(center, circumradius, Rotation3D.Zero) { }
+    public RegularTetrahedron( in ReadOnlyPoint3D center, double circumradius ) : this(center, circumradius, Rotation3D.Zero) { }
 
 
     public static implicit operator RegularTetrahedron( double circumradius ) => new(ReadOnlyPoint3D.Zero, circumradius, Rotation3D.Zero);
     public static implicit operator RegularTetrahedron( int    circumradius ) => new(ReadOnlyPoint3D.Zero, circumradius, Rotation3D.Zero);
 
 
-    [Pure] public static RegularTetrahedron Create( in ReadOnlyPoint3D center, double circumradius, Rotation3D rotation ) => new(center, circumradius, rotation);
+    [Pure] public static RegularTetrahedron Create( in ReadOnlyPoint3D center, double circumradius, in Rotation3D rotation ) => new(center, circumradius, rotation);
     [Pure] public static RegularTetrahedron Create( in ReadOnlyPoint3D center, double circumradius )                      => new(center, circumradius, Rotation3D.Zero);
 
     /// <summary> Builds the solid from the length of one edge rather than the circumradius. </summary>
-    [Pure] public static RegularTetrahedron FromEdgeLength( in ReadOnlyPoint3D center, double edgeLength, Rotation3D rotation = default ) => new(center, edgeLength / RegularPolyhedra.UnitEdgeLength<RegularTetrahedron>(), rotation);
+    [Pure] public static RegularTetrahedron FromEdgeLength( in ReadOnlyPoint3D center, double edgeLength, in Rotation3D rotation = default ) => new(center, edgeLength / RegularPolyhedra.UnitEdgeLength<RegularTetrahedron>(), rotation);
 
 
     public int CompareTo( RegularTetrahedron other )
@@ -88,28 +88,28 @@ public readonly partial struct RegularTetrahedron( ReadOnlyPoint3D center, doubl
     public static bool operator <( RegularTetrahedron  left, RegularTetrahedron  right ) => Comparer<RegularTetrahedron>.Default.Compare(left, right) < 0;
     public static bool operator <=( RegularTetrahedron  left, RegularTetrahedron  right ) => Comparer<RegularTetrahedron>.Default.Compare(left, right) <= 0;
 
-    public static RegularTetrahedron operator +( RegularTetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static RegularTetrahedron operator -( RegularTetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static RegularTetrahedron operator *( RegularTetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
-    public static RegularTetrahedron operator /( RegularTetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
-    public static RegularTetrahedron operator +( RegularTetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static RegularTetrahedron operator -( RegularTetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static RegularTetrahedron operator *( RegularTetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
-    public static RegularTetrahedron operator /( RegularTetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
-    public static RegularTetrahedron operator +( RegularTetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static RegularTetrahedron operator -( RegularTetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static RegularTetrahedron operator *( RegularTetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
-    public static RegularTetrahedron operator /( RegularTetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
-    public static RegularTetrahedron operator +( RegularTetrahedron self, int                                              value ) => self.Grow(value);
-    public static RegularTetrahedron operator -( RegularTetrahedron self, int                                              value ) => self.Grow(-value);
-    public static RegularTetrahedron operator *( RegularTetrahedron self, int                                              value ) => self.Scale(value);
-    public static RegularTetrahedron operator /( RegularTetrahedron self, int                                              value ) => self.Scale(1.0 / value);
-    public static RegularTetrahedron operator +( RegularTetrahedron self, float                                            value ) => self.Grow(value);
-    public static RegularTetrahedron operator -( RegularTetrahedron self, float                                            value ) => self.Grow(-value);
-    public static RegularTetrahedron operator *( RegularTetrahedron self, float                                            value ) => self.Scale(value);
-    public static RegularTetrahedron operator /( RegularTetrahedron self, float                                            value ) => self.Scale(1.0 / value);
-    public static RegularTetrahedron operator +( RegularTetrahedron self, double                                           value ) => self.Grow(value);
-    public static RegularTetrahedron operator -( RegularTetrahedron self, double                                           value ) => self.Grow(-value);
-    public static RegularTetrahedron operator *( RegularTetrahedron self, double                                           value ) => self.Scale(value);
-    public static RegularTetrahedron operator /( RegularTetrahedron self, double                                           value ) => self.Scale(1.0 / value);
+    public static RegularTetrahedron operator +( in RegularTetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static RegularTetrahedron operator -( in RegularTetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static RegularTetrahedron operator *( in RegularTetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
+    public static RegularTetrahedron operator /( in RegularTetrahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
+    public static RegularTetrahedron operator +( in RegularTetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static RegularTetrahedron operator -( in RegularTetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static RegularTetrahedron operator *( in RegularTetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
+    public static RegularTetrahedron operator /( in RegularTetrahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
+    public static RegularTetrahedron operator +( in RegularTetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static RegularTetrahedron operator -( in RegularTetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static RegularTetrahedron operator *( in RegularTetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
+    public static RegularTetrahedron operator /( in RegularTetrahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
+    public static RegularTetrahedron operator +( in RegularTetrahedron self, int value) => self.Grow(value);
+    public static RegularTetrahedron operator -( in RegularTetrahedron self, int value) => self.Grow(-value);
+    public static RegularTetrahedron operator *( in RegularTetrahedron self, int value) => self.Scale(value);
+    public static RegularTetrahedron operator /( in RegularTetrahedron self, int value) => self.Scale(1.0 / value);
+    public static RegularTetrahedron operator +( in RegularTetrahedron self, float value) => self.Grow(value);
+    public static RegularTetrahedron operator -( in RegularTetrahedron self, float value) => self.Grow(-value);
+    public static RegularTetrahedron operator *( in RegularTetrahedron self, float value) => self.Scale(value);
+    public static RegularTetrahedron operator /( in RegularTetrahedron self, float value) => self.Scale(1.0 / value);
+    public static RegularTetrahedron operator +( in RegularTetrahedron self, double value) => self.Grow(value);
+    public static RegularTetrahedron operator -( in RegularTetrahedron self, double value) => self.Grow(-value);
+    public static RegularTetrahedron operator *( in RegularTetrahedron self, double value) => self.Scale(value);
+    public static RegularTetrahedron operator /( in RegularTetrahedron self, double value) => self.Scale(1.0 / value);
 }

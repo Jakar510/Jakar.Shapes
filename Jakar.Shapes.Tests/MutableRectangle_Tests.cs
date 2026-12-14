@@ -270,7 +270,7 @@ public sealed class MutableRectangle_Tests : Assert
     [Test] public void Addition_With_ReadOnlyPoint()
     {
         MutableRectangle  result = __fiveRect;
-        ReadOnlyRectangle other  = ReadOnlyRectangle.Create(in __two, in ReadOnlySize.One);
+        ReadOnlyRectangle other  = ReadOnlyRectangle.Create(__two, ReadOnlySize.One);
         Console.WriteLine(result);
         result += other;
         Console.WriteLine(other);
@@ -283,7 +283,7 @@ public sealed class MutableRectangle_Tests : Assert
     [Test] public void Subtraction_With_ReadOnlyPoint()
     {
         MutableRectangle  result = __fiveRect;
-        ReadOnlyRectangle other  = ReadOnlyRectangle.Create(in __two, in ReadOnlySize.One);
+        ReadOnlyRectangle other  = ReadOnlyRectangle.Create(__two, ReadOnlySize.One);
         result -= other;
         Console.WriteLine(other);
         Console.WriteLine(result);
@@ -295,7 +295,7 @@ public sealed class MutableRectangle_Tests : Assert
     [Test] public void Division_With_ReadOnlyPoint()
     {
         MutableRectangle  result = __fiveRect;
-        ReadOnlyRectangle other  = ReadOnlyRectangle.Create(in __two, in ReadOnlySize.One);
+        ReadOnlyRectangle other  = ReadOnlyRectangle.Create(__two, ReadOnlySize.One);
         result /= other;
         Console.WriteLine(other);
         Console.WriteLine(result);
@@ -307,7 +307,7 @@ public sealed class MutableRectangle_Tests : Assert
     [Test] public void Multiplication_With_ReadOnlyPoint()
     {
         MutableRectangle  result = __fiveRect;
-        ReadOnlyRectangle other  = ReadOnlyRectangle.Create(in __two, in ReadOnlySize.One);
+        ReadOnlyRectangle other  = ReadOnlyRectangle.Create(__two, ReadOnlySize.One);
         result *= other;
         Console.WriteLine(other);
         Console.WriteLine(result);

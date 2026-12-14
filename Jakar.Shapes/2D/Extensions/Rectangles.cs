@@ -9,11 +9,11 @@ public static class Rectangles
     extension<TRectangle>( TRectangle self )
         where TRectangle : struct, IRectangle<TRectangle>
     {
-        public bool IsAtLeast<TOther>( in TOther other )
+        public bool IsAtLeast<TOther>( TOther other )
             where TOther : struct, IRectangle<TOther> => other.Width <= self.Width && other.Height <= self.Height;
 
 
-        public bool Contains<TPoint>( in TPoint other )
+        public bool Contains<TPoint>( TPoint other )
             where TPoint : struct, IPoint<TPoint> => other.X >= self.X && other.X < self.MaxWidth() && other.Y >= self.Y && other.Y < self.MaxHeight();
         public bool Contains( in MutableRectangle other ) => self.X <= other.MaxWidth() && other.MaxWidth() >= self.X && self.Y <= other.MaxHeight() && self.MaxHeight() >= other.Y;
         public bool Contains<TPoint>( params ReadOnlySpan<TPoint> points )
@@ -21,7 +21,7 @@ public static class Rectangles
         {
             foreach ( ref readonly TPoint point in points )
             {
-                if ( self.Contains(in point) ) { return true; }
+                if ( self.Contains(point) ) { return true; }
             }
 
             return false;
@@ -33,7 +33,7 @@ public static class Rectangles
         {
             foreach ( ref readonly TPoint point in others )
             {
-                if ( self.Contains(in point) ) { return true; }
+                if ( self.Contains(point) ) { return true; }
             }
 
             return false;
@@ -43,7 +43,7 @@ public static class Rectangles
         {
             foreach ( ref readonly TPoint point in others )
             {
-                if ( !self.Contains(in point) ) { return false; }
+                if ( !self.Contains(point) ) { return false; }
             }
 
             return true;
@@ -65,7 +65,7 @@ public static class Rectangles
         [Pure] public TRectangle    Floor()       => TRectangle.Create(self.X.Floor(),          self.Y.Floor(), self.Width.Floor(), self.Height.Floor());
 
 
-        [Pure] public TRectangle Union<TOther>( in TOther other )
+        [Pure] public TRectangle Union<TOther>( TOther other )
             where TOther : struct, IRectangle<TOther>
         {
             double x      = Math.Max(self.X, other.X);
@@ -77,7 +77,7 @@ public static class Rectangles
                        ? TRectangle.Zero
                        : TRectangle.Create(x, y, width, height);
         }
-        [Pure] public TRectangle SharedArea<TOther>( in TOther other )
+        [Pure] public TRectangle SharedArea<TOther>( TOther other )
             where TOther : struct, IRectangle<TOther>
         {
             double x      = Math.Max(self.X, other.X);
@@ -91,9 +91,9 @@ public static class Rectangles
         }
 
 
-        public bool IntersectsWith<TOther>( in TOther other )
+        public bool IntersectsWith<TOther>( TOther other )
             where TOther : struct, IRectangle<TOther> => !( ( self.X <= other.MaxWidth() && other.MaxWidth() >= self.X ) || ( self.Y <= other.MaxHeight() && self.MaxHeight() >= other.Y ) );
-        public bool DoesLineIntersect<TPoint>( in TPoint source, in TPoint target )
+        public bool DoesLineIntersect<TPoint>( TPoint source, TPoint target )
             where TPoint : struct, IPoint<TPoint>
         {
             double               t0          = 0.0;

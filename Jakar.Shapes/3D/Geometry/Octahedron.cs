@@ -40,18 +40,18 @@ public readonly partial struct Octahedron( ReadOnlyPoint3D center, double circum
     Rotation3D IRegularPolyhedron<Octahedron>.Rotation     => Rotation;
 
 
-    public Octahedron( ReadOnlyPoint3D center, double circumradius ) : this(center, circumradius, Rotation3D.Zero) { }
+    public Octahedron( in ReadOnlyPoint3D center, double circumradius ) : this(center, circumradius, Rotation3D.Zero) { }
 
 
     public static implicit operator Octahedron( double circumradius ) => new(ReadOnlyPoint3D.Zero, circumradius, Rotation3D.Zero);
     public static implicit operator Octahedron( int    circumradius ) => new(ReadOnlyPoint3D.Zero, circumradius, Rotation3D.Zero);
 
 
-    [Pure] public static Octahedron Create( in ReadOnlyPoint3D center, double circumradius, Rotation3D rotation ) => new(center, circumradius, rotation);
+    [Pure] public static Octahedron Create( in ReadOnlyPoint3D center, double circumradius, in Rotation3D rotation ) => new(center, circumradius, rotation);
     [Pure] public static Octahedron Create( in ReadOnlyPoint3D center, double circumradius )                      => new(center, circumradius, Rotation3D.Zero);
 
     /// <summary> Builds the solid from the length of one edge rather than the circumradius. </summary>
-    [Pure] public static Octahedron FromEdgeLength( in ReadOnlyPoint3D center, double edgeLength, Rotation3D rotation = default ) => new(center, edgeLength / RegularPolyhedra.UnitEdgeLength<Octahedron>(), rotation);
+    [Pure] public static Octahedron FromEdgeLength( in ReadOnlyPoint3D center, double edgeLength, in Rotation3D rotation = default ) => new(center, edgeLength / RegularPolyhedra.UnitEdgeLength<Octahedron>(), rotation);
 
 
     public int CompareTo( Octahedron other )
@@ -88,28 +88,28 @@ public readonly partial struct Octahedron( ReadOnlyPoint3D center, double circum
     public static bool operator <( Octahedron  left, Octahedron  right ) => Comparer<Octahedron>.Default.Compare(left, right) < 0;
     public static bool operator <=( Octahedron  left, Octahedron  right ) => Comparer<Octahedron>.Default.Compare(left, right) <= 0;
 
-    public static Octahedron operator +( Octahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static Octahedron operator -( Octahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static Octahedron operator *( Octahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
-    public static Octahedron operator /( Octahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
-    public static Octahedron operator +( Octahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static Octahedron operator -( Octahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static Octahedron operator *( Octahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
-    public static Octahedron operator /( Octahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
-    public static Octahedron operator +( Octahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static Octahedron operator -( Octahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static Octahedron operator *( Octahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
-    public static Octahedron operator /( Octahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
-    public static Octahedron operator +( Octahedron self, int                                              value ) => self.Grow(value);
-    public static Octahedron operator -( Octahedron self, int                                              value ) => self.Grow(-value);
-    public static Octahedron operator *( Octahedron self, int                                              value ) => self.Scale(value);
-    public static Octahedron operator /( Octahedron self, int                                              value ) => self.Scale(1.0 / value);
-    public static Octahedron operator +( Octahedron self, float                                            value ) => self.Grow(value);
-    public static Octahedron operator -( Octahedron self, float                                            value ) => self.Grow(-value);
-    public static Octahedron operator *( Octahedron self, float                                            value ) => self.Scale(value);
-    public static Octahedron operator /( Octahedron self, float                                            value ) => self.Scale(1.0 / value);
-    public static Octahedron operator +( Octahedron self, double                                           value ) => self.Grow(value);
-    public static Octahedron operator -( Octahedron self, double                                           value ) => self.Grow(-value);
-    public static Octahedron operator *( Octahedron self, double                                           value ) => self.Scale(value);
-    public static Octahedron operator /( Octahedron self, double                                           value ) => self.Scale(1.0 / value);
+    public static Octahedron operator +( in Octahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static Octahedron operator -( in Octahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static Octahedron operator *( in Octahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
+    public static Octahedron operator /( in Octahedron self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
+    public static Octahedron operator +( in Octahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static Octahedron operator -( in Octahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static Octahedron operator *( in Octahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
+    public static Octahedron operator /( in Octahedron self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
+    public static Octahedron operator +( in Octahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static Octahedron operator -( in Octahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static Octahedron operator *( in Octahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
+    public static Octahedron operator /( in Octahedron self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
+    public static Octahedron operator +( in Octahedron self, int value) => self.Grow(value);
+    public static Octahedron operator -( in Octahedron self, int value) => self.Grow(-value);
+    public static Octahedron operator *( in Octahedron self, int value) => self.Scale(value);
+    public static Octahedron operator /( in Octahedron self, int value) => self.Scale(1.0 / value);
+    public static Octahedron operator +( in Octahedron self, float value) => self.Grow(value);
+    public static Octahedron operator -( in Octahedron self, float value) => self.Grow(-value);
+    public static Octahedron operator *( in Octahedron self, float value) => self.Scale(value);
+    public static Octahedron operator /( in Octahedron self, float value) => self.Scale(1.0 / value);
+    public static Octahedron operator +( in Octahedron self, double value) => self.Grow(value);
+    public static Octahedron operator -( in Octahedron self, double value) => self.Grow(-value);
+    public static Octahedron operator *( in Octahedron self, double value) => self.Scale(value);
+    public static Octahedron operator /( in Octahedron self, double value) => self.Scale(1.0 / value);
 }

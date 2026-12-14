@@ -58,18 +58,18 @@ public readonly partial struct ReadOnlyRectangle( double x, double y, double wid
 
         return Create(x, y, width, height);
     }
-    [Pure] public static ReadOnlyRectangle Create<TRectangle>( in TRectangle rect )
+    [Pure] public static ReadOnlyRectangle Create<TRectangle>( TRectangle rect )
         where TRectangle : struct, IRectangle<TRectangle> => Create(rect.X, rect.Y, rect.Width, rect.Height);
     [Pure] public static ReadOnlyRectangle Create( float  x, float  y, float  width, float  height ) => new(x, y, width, height);
     [Pure] public static ReadOnlyRectangle Create( double x, double y, double width, double height ) => new(x, y, width, height);
-    [Pure] public static ReadOnlyRectangle Create<TPoint>( in TPoint topLeft, in TPoint bottomRight )
+    [Pure] public static ReadOnlyRectangle Create<TPoint>( TPoint topLeft, TPoint bottomRight )
         where TPoint : struct, IPoint<TPoint> => Create(topLeft.X, topLeft.Y, bottomRight.X - topLeft.X, bottomRight.Y - topLeft.Y);
-    [Pure] public static ReadOnlyRectangle Create<TPoint, TSize>( in TPoint point, in TSize size )
+    [Pure] public static ReadOnlyRectangle Create<TPoint, TSize>( TPoint point, TSize size )
         where TPoint : struct, IPoint<TPoint>
         where TSize : struct, ISize<TSize> => Create(point.X, point.Y, size.Width, size.Height);
-    [Pure] public static ReadOnlyRectangle Create<TSize>( double x, double y, in TSize size )
+    [Pure] public static ReadOnlyRectangle Create<TSize>( double x, double y, TSize size )
         where TSize : struct, ISize<TSize> => Create(x, y, size.Width, size.Height);
-    [Pure] public static ReadOnlyRectangle Create<TRectangle>( in TRectangle rectangle, in ReadOnlyThickness padding )
+    [Pure] public static ReadOnlyRectangle Create<TRectangle>( TRectangle rectangle, in ReadOnlyThickness padding )
         where TRectangle : struct, IRectangle<TRectangle>
     {
         double x      = rectangle.X      + padding.Left;
@@ -120,32 +120,32 @@ public readonly partial struct ReadOnlyRectangle( double x, double y, double wid
     public static ReadOnlyRectangle operator -( ReadOnlyRectangle self, ReadOnlyRectangle                value ) => self.Subtract(value);
     public static ReadOnlyRectangle operator /( ReadOnlyRectangle self, ReadOnlyRectangle                value ) => self.Divide(value);
     public static ReadOnlyRectangle operator *( ReadOnlyRectangle self, ReadOnlyRectangle                value ) => self.Multiply(value);
-    public static ReadOnlyRectangle operator +( ReadOnlyRectangle self, ReadOnlyRectangleF               value ) => self.Add(value);
-    public static ReadOnlyRectangle operator -( ReadOnlyRectangle self, ReadOnlyRectangleF               value ) => self.Subtract(value);
-    public static ReadOnlyRectangle operator /( ReadOnlyRectangle self, ReadOnlyRectangleF               value ) => self.Divide(value);
-    public static ReadOnlyRectangle operator *( ReadOnlyRectangle self, ReadOnlyRectangleF               value ) => self.Multiply(value);
-    public static ReadOnlyRectangle operator +( ReadOnlyRectangle self, (int xOffset, int yOffset)       value ) => self.Add(value);
-    public static ReadOnlyRectangle operator -( ReadOnlyRectangle self, (int xOffset, int yOffset)       value ) => self.Subtract(value);
-    public static ReadOnlyRectangle operator /( ReadOnlyRectangle self, (int xOffset, int yOffset)       value ) => self.Divide(value);
-    public static ReadOnlyRectangle operator *( ReadOnlyRectangle self, (int xOffset, int yOffset)       value ) => self.Multiply(value);
-    public static ReadOnlyRectangle operator +( ReadOnlyRectangle self, (float xOffset, float yOffset)   value ) => self.Add(value);
-    public static ReadOnlyRectangle operator -( ReadOnlyRectangle self, (float xOffset, float yOffset)   value ) => self.Subtract(value);
-    public static ReadOnlyRectangle operator *( ReadOnlyRectangle self, (float xOffset, float yOffset)   value ) => self.Multiply(value);
-    public static ReadOnlyRectangle operator /( ReadOnlyRectangle self, (float xOffset, float yOffset)   value ) => self.Divide(value);
-    public static ReadOnlyRectangle operator +( ReadOnlyRectangle self, (double xOffset, double yOffset) value ) => self.Add(value);
-    public static ReadOnlyRectangle operator -( ReadOnlyRectangle self, (double xOffset, double yOffset) value ) => self.Subtract(value);
-    public static ReadOnlyRectangle operator *( ReadOnlyRectangle self, (double xOffset, double yOffset) value ) => self.Multiply(value);
-    public static ReadOnlyRectangle operator /( ReadOnlyRectangle self, (double xOffset, double yOffset) value ) => self.Divide(value);
-    public static ReadOnlyRectangle operator +( ReadOnlyRectangle self, double                           value ) => self.Add(value);
-    public static ReadOnlyRectangle operator -( ReadOnlyRectangle self, double                           value ) => self.Subtract(value);
-    public static ReadOnlyRectangle operator /( ReadOnlyRectangle self, double                           value ) => self.Divide(value);
-    public static ReadOnlyRectangle operator *( ReadOnlyRectangle self, double                           value ) => self.Multiply(value);
-    public static ReadOnlyRectangle operator +( ReadOnlyRectangle self, float                            value ) => self.Add(value);
-    public static ReadOnlyRectangle operator -( ReadOnlyRectangle self, float                            value ) => self.Subtract(value);
-    public static ReadOnlyRectangle operator /( ReadOnlyRectangle self, float                            value ) => self.Divide(value);
-    public static ReadOnlyRectangle operator *( ReadOnlyRectangle self, float                            value ) => self.Multiply(value);
-    public static ReadOnlyRectangle operator +( ReadOnlyRectangle self, int                              value ) => self.Add(value);
-    public static ReadOnlyRectangle operator -( ReadOnlyRectangle self, int                              value ) => self.Subtract(value);
-    public static ReadOnlyRectangle operator *( ReadOnlyRectangle self, int                              value ) => self.Multiply(value);
-    public static ReadOnlyRectangle operator /( ReadOnlyRectangle self, int                              value ) => self.Divide(value);
+    public static ReadOnlyRectangle operator +( in ReadOnlyRectangle self, ReadOnlyRectangleF value) => self.Add(value);
+    public static ReadOnlyRectangle operator -( in ReadOnlyRectangle self, ReadOnlyRectangleF value) => self.Subtract(value);
+    public static ReadOnlyRectangle operator /( in ReadOnlyRectangle self, ReadOnlyRectangleF value) => self.Divide(value);
+    public static ReadOnlyRectangle operator *( in ReadOnlyRectangle self, ReadOnlyRectangleF value) => self.Multiply(value);
+    public static ReadOnlyRectangle operator +( in ReadOnlyRectangle self, (int xOffset, int yOffset)       value ) => self.Add(value);
+    public static ReadOnlyRectangle operator -( in ReadOnlyRectangle self, (int xOffset, int yOffset)       value ) => self.Subtract(value);
+    public static ReadOnlyRectangle operator /( in ReadOnlyRectangle self, (int xOffset, int yOffset)       value ) => self.Divide(value);
+    public static ReadOnlyRectangle operator *( in ReadOnlyRectangle self, (int xOffset, int yOffset)       value ) => self.Multiply(value);
+    public static ReadOnlyRectangle operator +( in ReadOnlyRectangle self, (float xOffset, float yOffset)   value ) => self.Add(value);
+    public static ReadOnlyRectangle operator -( in ReadOnlyRectangle self, (float xOffset, float yOffset)   value ) => self.Subtract(value);
+    public static ReadOnlyRectangle operator *( in ReadOnlyRectangle self, (float xOffset, float yOffset)   value ) => self.Multiply(value);
+    public static ReadOnlyRectangle operator /( in ReadOnlyRectangle self, (float xOffset, float yOffset)   value ) => self.Divide(value);
+    public static ReadOnlyRectangle operator +( in ReadOnlyRectangle self, (double xOffset, double yOffset) value ) => self.Add(value);
+    public static ReadOnlyRectangle operator -( in ReadOnlyRectangle self, (double xOffset, double yOffset) value ) => self.Subtract(value);
+    public static ReadOnlyRectangle operator *( in ReadOnlyRectangle self, (double xOffset, double yOffset) value ) => self.Multiply(value);
+    public static ReadOnlyRectangle operator /( in ReadOnlyRectangle self, (double xOffset, double yOffset) value ) => self.Divide(value);
+    public static ReadOnlyRectangle operator +( in ReadOnlyRectangle self, double value) => self.Add(value);
+    public static ReadOnlyRectangle operator -( in ReadOnlyRectangle self, double value) => self.Subtract(value);
+    public static ReadOnlyRectangle operator /( in ReadOnlyRectangle self, double value) => self.Divide(value);
+    public static ReadOnlyRectangle operator *( in ReadOnlyRectangle self, double value) => self.Multiply(value);
+    public static ReadOnlyRectangle operator +( in ReadOnlyRectangle self, float value) => self.Add(value);
+    public static ReadOnlyRectangle operator -( in ReadOnlyRectangle self, float value) => self.Subtract(value);
+    public static ReadOnlyRectangle operator /( in ReadOnlyRectangle self, float value) => self.Divide(value);
+    public static ReadOnlyRectangle operator *( in ReadOnlyRectangle self, float value) => self.Multiply(value);
+    public static ReadOnlyRectangle operator +( in ReadOnlyRectangle self, int value) => self.Add(value);
+    public static ReadOnlyRectangle operator -( in ReadOnlyRectangle self, int value) => self.Subtract(value);
+    public static ReadOnlyRectangle operator *( in ReadOnlyRectangle self, int value) => self.Multiply(value);
+    public static ReadOnlyRectangle operator /( in ReadOnlyRectangle self, int value) => self.Divide(value);
 }

@@ -35,7 +35,8 @@ public static class RegularPolyhedra
             ReadOnlySpan<ReadOnlyPoint3D> unit = TPolyhedron.UnitVertices;
             if ( destination.Length < unit.Length ) { throw new ArgumentException($"{typeof(TPolyhedron).Name} has {unit.Length} vertices.", nameof(destination)); }
 
-            for ( int i = 0; i < unit.Length; i++ ) { destination[i] = self.Center + self.Rotation.Apply(unit[i] * self.Circumradius); }
+            RotationMatrix3D rotation = self.Rotation.ToMatrix();
+            for ( int i = 0; i < unit.Length; i++ ) { destination[i] = self.Center + rotation.Apply(unit[i] * self.Circumradius); }
 
             return destination[..unit.Length];
         }
@@ -106,7 +107,7 @@ public static class RegularPolyhedra
         }
 
         /// <summary> A quick test against the circumscribed sphere: true when the solids might touch, false when they certainly do not. </summary>
-        public bool Intersects<TSphere>( in TSphere sphere )
+        public bool Intersects<TSphere>( TSphere sphere )
             where TSphere : struct, ISphere<TSphere> => self.Center.DistanceTo(sphere.Center) <= self.Circumradius + sphere.Radius + TOLERANCE;
 
 

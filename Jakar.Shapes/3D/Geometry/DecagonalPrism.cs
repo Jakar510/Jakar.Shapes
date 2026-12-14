@@ -41,7 +41,7 @@ public readonly partial struct DecagonalPrism( ReadOnlyPoint3D center, double ci
     [JsonMember(Ignore = true)] public Decagon Base => new(new ReadOnlyPoint(Center.X, Center.Y), Circumradius, Rotation);
 
 
-    public DecagonalPrism( ReadOnlyPoint3D center, double circumradius, double height ) : this(center, circumradius, height, Radians.Zero) { }
+    public DecagonalPrism( in ReadOnlyPoint3D center, double circumradius, double height ) : this(center, circumradius, height, Radians.Zero) { }
 
 
     /// <summary> Extrudes <paramref name="polygon"/> by <paramref name="height"/>, centred on Z = <paramref name="z"/>. </summary>
@@ -92,28 +92,28 @@ public readonly partial struct DecagonalPrism( ReadOnlyPoint3D center, double ci
     public static bool operator <( DecagonalPrism  left, DecagonalPrism  right ) => Comparer<DecagonalPrism>.Default.Compare(left, right) < 0;
     public static bool operator <=( DecagonalPrism  left, DecagonalPrism  right ) => Comparer<DecagonalPrism>.Default.Compare(left, right) <= 0;
 
-    public static DecagonalPrism operator +( DecagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static DecagonalPrism operator -( DecagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static DecagonalPrism operator *( DecagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
-    public static DecagonalPrism operator /( DecagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
-    public static DecagonalPrism operator +( DecagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static DecagonalPrism operator -( DecagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static DecagonalPrism operator *( DecagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
-    public static DecagonalPrism operator /( DecagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
-    public static DecagonalPrism operator +( DecagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
-    public static DecagonalPrism operator -( DecagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
-    public static DecagonalPrism operator *( DecagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
-    public static DecagonalPrism operator /( DecagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
-    public static DecagonalPrism operator +( DecagonalPrism self, int                                              value ) => self.Grow(value);
-    public static DecagonalPrism operator -( DecagonalPrism self, int                                              value ) => self.Grow(-value);
-    public static DecagonalPrism operator *( DecagonalPrism self, int                                              value ) => self.Scale(value);
-    public static DecagonalPrism operator /( DecagonalPrism self, int                                              value ) => self.Scale(1.0 / value);
-    public static DecagonalPrism operator +( DecagonalPrism self, float                                            value ) => self.Grow(value);
-    public static DecagonalPrism operator -( DecagonalPrism self, float                                            value ) => self.Grow(-value);
-    public static DecagonalPrism operator *( DecagonalPrism self, float                                            value ) => self.Scale(value);
-    public static DecagonalPrism operator /( DecagonalPrism self, float                                            value ) => self.Scale(1.0 / value);
-    public static DecagonalPrism operator +( DecagonalPrism self, double                                           value ) => self.Grow(value);
-    public static DecagonalPrism operator -( DecagonalPrism self, double                                           value ) => self.Grow(-value);
-    public static DecagonalPrism operator *( DecagonalPrism self, double                                           value ) => self.Scale(value);
-    public static DecagonalPrism operator /( DecagonalPrism self, double                                           value ) => self.Scale(1.0 / value);
+    public static DecagonalPrism operator +( in DecagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static DecagonalPrism operator -( in DecagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static DecagonalPrism operator *( in DecagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center * value);
+    public static DecagonalPrism operator /( in DecagonalPrism self, (int xOffset, int yOffset, int zOffset)          value ) => self.MoveTo(self.Center / value);
+    public static DecagonalPrism operator +( in DecagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static DecagonalPrism operator -( in DecagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static DecagonalPrism operator *( in DecagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center * value);
+    public static DecagonalPrism operator /( in DecagonalPrism self, (float xOffset, float yOffset, float zOffset)    value ) => self.MoveTo(self.Center / value);
+    public static DecagonalPrism operator +( in DecagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(value.xOffset, value.yOffset, value.zOffset);
+    public static DecagonalPrism operator -( in DecagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.Translate(-value.xOffset, -value.yOffset, -value.zOffset);
+    public static DecagonalPrism operator *( in DecagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center * value);
+    public static DecagonalPrism operator /( in DecagonalPrism self, (double xOffset, double yOffset, double zOffset) value ) => self.MoveTo(self.Center / value);
+    public static DecagonalPrism operator +( in DecagonalPrism self, int value) => self.Grow(value);
+    public static DecagonalPrism operator -( in DecagonalPrism self, int value) => self.Grow(-value);
+    public static DecagonalPrism operator *( in DecagonalPrism self, int value) => self.Scale(value);
+    public static DecagonalPrism operator /( in DecagonalPrism self, int value) => self.Scale(1.0 / value);
+    public static DecagonalPrism operator +( in DecagonalPrism self, float value) => self.Grow(value);
+    public static DecagonalPrism operator -( in DecagonalPrism self, float value) => self.Grow(-value);
+    public static DecagonalPrism operator *( in DecagonalPrism self, float value) => self.Scale(value);
+    public static DecagonalPrism operator /( in DecagonalPrism self, float value) => self.Scale(1.0 / value);
+    public static DecagonalPrism operator +( in DecagonalPrism self, double value) => self.Grow(value);
+    public static DecagonalPrism operator -( in DecagonalPrism self, double value) => self.Grow(-value);
+    public static DecagonalPrism operator *( in DecagonalPrism self, double value) => self.Scale(value);
+    public static DecagonalPrism operator /( in DecagonalPrism self, double value) => self.Scale(1.0 / value);
 }

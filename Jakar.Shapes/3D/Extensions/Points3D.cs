@@ -55,7 +55,7 @@ public static class Points3D
         }
 
 
-        public double DistanceTo<TOther>( TOther other )
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] public double DistanceTo<TOther>( TOther other )
             where TOther : struct, IPoint3D<TOther>
         {
             double x = self.X - other.X;
@@ -63,7 +63,7 @@ public static class Points3D
             double z = self.Z - other.Z;
             return Math.Sqrt(x * x + y * y + z * z);
         }
-        public double DistanceSquaredTo<TOther>( TOther other )
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] public double DistanceSquaredTo<TOther>( TOther other )
             where TOther : struct, IPoint3D<TOther>
         {
             double x = self.X - other.X;
@@ -71,9 +71,9 @@ public static class Points3D
             double z = self.Z - other.Z;
             return x * x + y * y + z * z;
         }
-        public double Dot( TPoint   other ) => self.X * other.X + self.Y * other.Y + self.Z * other.Z;
-        public TPoint Cross( TPoint other ) => TPoint.Create(self.Y * other.Z - self.Z * other.Y, self.Z * other.X - self.X * other.Z, self.X * other.Y - self.Y * other.X);
-        public double Magnitude()           => Math.Sqrt(self.X * self.X + self.Y * self.Y + self.Z * self.Z);
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] public double Dot( TPoint   other ) => self.X * other.X + self.Y * other.Y + self.Z * other.Z;
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] public TPoint Cross( TPoint other ) => TPoint.Create(self.Y * other.Z - self.Z * other.Y, self.Z * other.X - self.X * other.Z, self.X * other.Y - self.Y * other.X);
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] public double Magnitude()           => Math.Sqrt(self.X * self.X + self.Y * self.Y + self.Z * self.Z);
 
         /// <summary> The unit vector in the same direction; the point itself when it is the origin. </summary>
         public TPoint Normalize()
@@ -85,7 +85,7 @@ public static class Points3D
         }
 
         /// <summary> The point a fraction <paramref name="t"/> of the way from this point to <paramref name="other"/>. </summary>
-        public TPoint Lerp( TPoint other, double t ) => TPoint.Create(self.X + ( other.X - self.X ) * t, self.Y + ( other.Y - self.Y ) * t, self.Z + ( other.Z - self.Z ) * t);
+        [MethodImpl(MethodImplOptions.AggressiveInlining)] public TPoint Lerp( TPoint other, double t ) => TPoint.Create(self.X + ( other.X - self.X ) * t, self.Y + ( other.Y - self.Y ) * t, self.Z + ( other.Z - self.Z ) * t);
 
         /// <summary> The angle at this point between the rays to <paramref name="p1"/> and <paramref name="p2"/>, in radians. </summary>
         public double AngleBetween( TPoint p1, TPoint p2 )
